@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12131a">
+  <meta name="description" content="Seis historias para recordar el año 2026. El rebobinado familiar de Noa y Brais.">
+  <title>El rebobinado 2026 · Nuestro año</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <article class="deck tone-dark" id="deck" aria-live="polite">
+      <header class="deck-header">
+        <a class="brand" href="./" aria-label="Volver a la portada">• EL REBOBINADO 2026</a>
+        <span class="edition">CIERRE DE AÑO · 2026</span>
+      </header>
+      <div class="progress" id="progress" aria-hidden="true"></div>
+      <section class="content" id="content"></section>
+      <footer class="deck-footer" id="deck-footer">
+        <span class="hint" id="hint"></span>
+        <button class="audio-toggle" id="audio-toggle" type="button" aria-label="Reproducir canción" hidden>♫</button>
+        <button class="next" id="next" type="button">Empezar <span aria-hidden="true">→</span></button>
+      </footer>
+      <div class="decor decor-one" aria-hidden="true">◌</div>
+      <div class="decor decor-two" aria-hidden="true">↗</div>
+    </article>
+  </main>
+  <script src="people/index.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
