@@ -1,49 +1,53 @@
 # El rebobinado 2026
 
-Experiencia estática de fin de año para seis personas, con ocho diapositivas en cada historia. Las seis historias comparten una canción y cada persona tiene su recuerdo final opcional. El audio se intenta reproducir al abrir el rebobinado personal; el botón ♫ permite pausarlo o reanudarlo.
-
-Las cifras y rankings actuales son una mezcla de humor y ejemplos creativos. Edita las fichas para reflejar recuerdos o estadísticas reales de la familia.
+Experiencia familiar estática para seis personas, con una portada, ocho diapositivas y un cierre interactivo común. Cada historia tiene una entrada animada, música compartida, navegación con gesto horizontal y una imagen opcional en cada diapositiva.
 
 ## Probar
 
-Abre `index.html` o publica la carpeta como sitio estático. Para ir directamente a una persona, usa `?person=<identificador>`:
+Abre `index.html` o sirve la carpeta con cualquier servidor estático. Para abrir una historia directamente, añade `?person=<identificador>` a la URL:
 
-- `?person=jose-luis`
-- `?person=dolores-angeles`
-- `?person=breogan`
-- `?person=ana-karla`
-- `?person=noa`
-- `?person=brais`
+- `jose-luis`
+- `dolores-angeles`
+- `breogan`
+- `ana-karla`
+- `noa`
+- `brais`
 
-Graba en cada NFC la URL pública con el identificador de esa persona, por ejemplo `https://TU-PROYECTO.pages.dev/?person=noa`.
+En móvil, desliza a izquierda o derecha para avanzar o retroceder. En escritorio, usa las flechas del teclado. El audio se intenta reproducir al entrar en una historia; si el navegador bloquea el autoplay, activa la canción con el botón de música.
 
-## Añadir canciones
+## Imágenes de las historias
 
-Guarda la canción común como `assets/audio/rebobinado-2026.mp3`. Esa es la ruta compartida que usa la aplicación para todas las personas. Se aceptan otros formatos compatibles con el navegador; si cambias la extensión, actualiza `SHARED_AUDIO` en `app.js`.
+Guarda las imágenes en `assets/slides/` con esta convención:
 
-La portada no inicia el audio. Al abrir la página personal, se intenta iniciar la canción automáticamente. Algunos navegadores móviles bloquean el autoplay; en ese caso, toca el botón ♫ para activarla. La canción queda en bucle durante la historia.
+| Número | Pantalla |
+| --- | --- |
+| `00` | Avatar personal (`.png` o `.webp`; se recorta como círculo) |
+| `01`–`08` | Diapositivas de la historia, en orden |
+Por ejemplo, la historia de Noa puede usar `assets/slides/noa-00.png` para su avatar y `noa-01.webp` … `noa-08.webp` para las diapositivas. Los avatares admiten PNG o WebP; las diapositivas usan WebP apaisado 16:9. Los identificadores son los mismos que aparecen en `people/index.js`. Si falta el avatar, se muestran las iniciales.
 
-## Añadir la foto o el vídeo final
+La portada usa la imagen como retrato circular. Las ocho diapositivas muestran una imagen apaisada. El cierre es común para todos y usa `assets/final/nochevieja.svg`.
 
-Guarda el medio en `assets/final/` y edita el bloque `finalMedia` en el archivo de la persona.
+## Música aleatoria y recuerdo final
 
-Para una foto:
+Guarda las canciones meme en `assets/audio/` y añade sus rutas relativas a `assets/audio/playlist.json`:
 
-```js
-"finalMedia": { "type": "photo", "src": "assets/final/noa.jpg", "poster": "" }
+```json
+{
+  "tracks": [
+    "assets/audio/meme-01.mp3",
+    "assets/audio/meme-02.mp3",
+    "assets/audio/meme-03.mp3"
+  ]
+}
 ```
 
-Para un vídeo:
+El reproductor mezcla la lista al azar, reproduce cada pista una vez antes de volver a mezclar y evita repetir la última al empezar la nueva vuelta. Añade un fundido de entrada y salida breve, adaptado a la duración de cada audio. `auron-navidad.mp3` se reserva para el cierre y no participa en la mezcla. Si la lista está vacía o no se puede leer, usa `assets/audio/rebobinado-2026.mp3` como pista de reserva. El botón permite pausar o reanudar; al acabar una canción, empieza otra automáticamente.
 
-```js
-"finalMedia": { "type": "video", "src": "assets/final/noa.mp4", "poster": "assets/final/noa.jpg" }
-```
+En el cierre, cada persona puede escribir un deseo de Año Nuevo. El destino animado se elige al azar (papelera, trituradora, fuego o estrellas). Es una broma local: el texto no se guarda ni se transmite.
 
-Con `src` vacío se muestra un espacio reservado en la última pantalla. La propiedad `poster` es opcional y sirve como imagen previa del vídeo.
+## Contenido
 
-## Datos por persona
-
-Edita el archivo correspondiente dentro de `people/` (por ejemplo, `people/brais.js`). `people/index.js` solo mantiene el listado de nombres e identificadores de la portada.
+Edita los datos de cada historia en `people/<identificador>.js`. Las cifras y rankings actuales son ejemplos creativos; sustitúyelos por recuerdos o datos reales de la familia.
 
 ## Publicar en Cloudflare Pages
 
