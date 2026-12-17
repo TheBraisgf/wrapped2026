@@ -1,139 +1,96 @@
 window.WRAPPED_PERSON = {
-  "name": "José Luis",
-  "subtitle": "El patriarca del multiverso",
-  "intro": "Un año más, marcando el ritmo de las sobremesas y defendiendo tus teorías con convicción.",
-  "slides": [
+  name: "José Luis",
+  subtitle: "El Cayenne tiene nuevo representante comercial",
+  intro: "Un Porsche nuevo, un dron en el aire y Alexa buscando protección laboral.",
+  slides: [
     {
-      "eyebrow": "TU AÑO EN UNA CIFRA",
-      "big": "365",
-      "headline": "Días con una opinión preparada",
-      "body": "Y alguna que otra opinión llegó incluso antes que la pregunta.",
-      "tone": "lime",
-      "visual": {
-        "type": "meter",
-        "value": 98,
-        "label": "Convicción al entrar en un debate"
-      }
+      eyebrow: "NUEVO MIEMBRO DEL EQUIPO",
+      big: "CAYENNE",
+      headline: "Black Edition. Ego edición limitada.",
+      body: "Te encanta enseñarlo. A este paso le vas a poner una silla en el salón para que también pueda presumir desde casa.",
+      tone: "lime",
+      visual: { type: "meter", value: 100, label: "Ganas de enseñarlo" },
     },
     {
-      "eyebrow": "TUS TEMAS MÁS RECURRENTES",
-      "big": "TOP 3",
-      "headline": "La actualidad siempre vuelve a la mesa",
-      "body": "Tres clásicos que nunca pasan de moda. Como tus argumentos favoritos.",
-      "tone": "pink",
-      "visual": {
-        "type": "bars",
-        "items": [
-          {
-            "label": "Actualidad",
-            "value": 92
-          },
-          {
-            "label": "Fútbol",
-            "value": 76
-          },
-          {
-            "label": "Historias de antes",
-            "value": 88
-          }
-        ]
-      }
+      eyebrow: "PREMIO ANUAL MAMAMASA",
+      big: "KM + KM",
+      headline: "Más kilómetros recorridos por Galicia",
+      body: "Otro año conquistando carreteras gallegas. ¿Acaso te atreves a entrar en Lugo?",
+      tone: "pink",
+      visual: {
+        type: "bars",
+        items: [
+          { label: "Km por Galicia", value: 100 },
+          { label: "Lugo en el mapa", value: 4 },
+          { label: "Excusas para no entrar", value: 99 },
+        ],
+      },
     },
     {
-      "eyebrow": "CASO SIN RESOLVER",
-      "big": "EL MANDO",
-      "headline": "Objeto desaparecido del año",
-      "body": "Se esfuma justo cuando empieza lo bueno. Sospechosos: todos.",
-      "tone": "orange",
-      "visual": {
-        "type": "ring",
-        "value": 87,
-        "label": "Probabilidad de preguntar quién lo ha movido"
-      }
+      eyebrow: "ASISTENTE DE VOZ DEL AÑO",
+      big: "ALEXA…",
+      headline: "La única que te escucha y encima cobra cero",
+      body: "Alexa falla una vez y se lleva una bronca de tres generaciones. Menos mal que no tiene sindicato ni botón para bloquearte.",
+      tone: "orange",
+      visual: { type: "ring", value: 98, label: "Probabilidad de discutir con el asistente" },
     },
     {
-      "eyebrow": "FRASES MÁS ESCUCHADAS",
-      "big": "EN BUCLE",
-      "headline": "La banda sonora de la sobremesa",
-      "body": "Un ranking construido a base de repetirlas con mucha seguridad.",
-      "tone": "blue",
-      "visual": {
-        "type": "ranking",
-        "items": [
-          "«Eso ya lo dije»",
-          "«Antes sí que…»",
-          "«Pon las noticias»"
-        ]
-      }
+      eyebrow: "DEPORTIVO DE LA CORUÑA",
+      big: "FORZA DÉPOR",
+      headline: "La fe mueve montañas. La clasificación, de momento, no.",
+      body: "Tú sigues creyendo cada temporada. El Dépor sigue poniendo a prueba la definición de optimismo.",
+      tone: "blue",
+      visual: {
+        type: "ranking",
+        items: ["La esperanza", "El próximo partido", "Volver a sufrir"],
+      },
     },
     {
-      "eyebrow": "TU SUPERPODER",
-      "big": "DEBATE",
-      "headline": "Convertir un detalle en tertulia",
-      "body": "Una observación rápida puede convertirse en análisis con contexto y conclusiones.",
-      "tone": "lime",
-      "visual": {
-        "type": "meter",
-        "value": 94,
-        "label": "Nivel de argumento por minuto"
-      }
+      eyebrow: "NUEVO HOBBY: PÁDEL",
+      big: "0–0",
+      headline: "Dos alumnos y la pelota como favorita",
+      body: "Vais de chill porque, si os picáis, el marcador podría empezar a hacer preguntas incómodas. De momento, el pádel os gana a los dos.",
+      tone: "lime",
+      visual: {
+        type: "bars",
+        items: [
+          { label: "Buen rollo", value: 100 },
+          { label: "Nivel actual", value: 8 },
+          { label: "Pelotas que vuelven", value: 13 },
+        ],
+      },
     },
     {
-      "eyebrow": "MARCADORES DEL AÑO",
-      "big": "3–0",
-      "headline": "Victorias en debates imaginarios",
-      "body": "La revisión del VAR familiar sigue pendiente.",
-      "tone": "pink",
-      "visual": {
-        "type": "bars",
-        "items": [
-          {
-            "label": "Debate iniciado",
-            "value": 10
-          },
-          {
-            "label": "Última palabra",
-            "value": 9
-          },
-          {
-            "label": "Conceder el punto",
-            "value": 1
-          }
-        ]
-      }
+      eyebrow: "DESPEGUE EN PRUEBAS",
+      big: "DRON",
+      headline: "Ya estás planeando comprarle un compañero",
+      body: "El primer dron todavía está aprendiendo a despegar y tú ya quieres ampliar la flota. La afición aún no existe, pero el presupuesto va por delante.",
+      tone: "pink",
+      visual: { type: "meter", value: 78, label: "Probabilidad de ampliar la flota" },
     },
     {
-      "eyebrow": "LOGRO DESBLOQUEADO",
-      "big": "LEYENDA",
-      "headline": "Director general de la familia",
-      "body": "Por mantener vivas las tradiciones y tener siempre una historia a mano.",
-      "tone": "orange",
-      "visual": {
-        "type": "ring",
-        "value": 100,
-        "label": "Presencia en el lore familiar"
-      }
+      eyebrow: "PRONÓSTICO DE 2027",
+      big: "NUEVA ETAPA",
+      headline: "La jubilación viene con deberes",
+      body: "En 2027 tendrás tiempo para buscar un hobby. A ver si esta vez dura más que la emoción de comprar el equipo.",
+      tone: "orange",
+      visual: {
+        type: "ranking",
+        items: ["Elegir un hobby", "No comprar tres accesorios", "Empezar de verdad"],
+      },
     },
     {
-      "eyebrow": "TU RESUMEN 2026",
-      "big": "ICONO",
-      "headline": "El año tuvo narrador oficial",
-      "body": "Tú pusiste el comentario; la familia, las réplicas.",
-      "tone": "blue",
-      "visual": {
-        "type": "ranking",
-        "items": [
-          "Opiniones firmes",
-          "Memoria prodigiosa",
-          "Cierre de sobremesa"
-        ]
-      }
-    }
+      eyebrow: "TU RESUMEN 2026",
+      big: "EN RODAJE",
+      headline: "Un Cayenne, un dron y cero hobbies consolidados",
+      body: "Fan del Dépor, novato del pádel y enemigo personal de Alexa. En 2027 toca elegir afición… que presumir del coche no cuenta como deporte.",
+      tone: "blue",
+      visual: {
+        type: "ranking",
+        items: ["Cayenne Black Edition", "Alexa pidiendo vacaciones", "Un hobby pendiente"],
+      },
+    },
   ],
-  "closing": "Gracias por las historias, las tradiciones y los debates que siempre dan para una ronda más.",
-  "finalMedia": {
-    "type": "photo",
-    "src": "",
-    "poster": ""
-  }
+  closing: "Que 2027 te traiga un hobby de verdad, un dron que aterrice a la primera y alguna victoria en pádel. Lo de Alexa ya no tiene arreglo.",
+  finalMedia: { type: "photo", src: "", poster: "" },
 };

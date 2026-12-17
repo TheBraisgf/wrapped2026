@@ -4,8 +4,8 @@ window.FAMILY_PEOPLE = [
     "name": "José Luis"
   },
   {
-    "slug": "dolores-angeles",
-    "name": "Dolores Ángeles"
+    "slug": "loli",
+    "name": "Loli"
   },
   {
     "slug": "breogan",

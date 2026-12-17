@@ -7,7 +7,7 @@ Experiencia familiar estática para seis personas, con una portada, ocho diaposi
 Abre `index.html` o sirve la carpeta con cualquier servidor estático. Para abrir una historia directamente, añade `?person=<identificador>` a la URL:
 
 - `jose-luis`
-- `dolores-angeles`
+- `loli`
 - `breogan`
 - `ana-karla`
 - `noa`

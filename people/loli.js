@@ -1,5 +1,5 @@
 window.WRAPPED_PERSON = {
-  "name": "Dolores Ángeles",
+  "name": "Loli",
   "subtitle": "La jefa de operaciones",
   "intro": "Tu año fue una coreografía de recados, planes y soluciones que aparecieron justo a tiempo.",
   "slides": [
