@@ -59,4 +59,4 @@ function wireHold() {
   deck.addEventListener("contextmenu", event => { if (step >= 0 && step < slides.length) event.preventDefault(); });
   return () => held;
 }
-const INTERACTIVE = "a, button, input, label, form, dialog, .quiz, .wish-result, .slide-art";
+const INTERACTIVE = "a, button, input, label, form, dialog, .quiz, .wish-result, .slide-art, .tape-fx";

@@ -207,7 +207,7 @@ function updateSongEnvelope() {
     ? Math.min(1, Math.max(0, (song.duration - song.currentTime) / fade))
     : 1;
   // La música se aparta para la destrucción del deseo.
-  const duck = fateStage ? 0.3 : 1;
+  const duck = document.querySelector(".newyear") ? 0 : fateStage ? 0.3 : 1;
   song.volume = Math.min(fadeIn, fadeOut) * MUSIC_VOLUME * duck;
 }
 
@@ -355,7 +355,7 @@ function renderSlide() {
     hint.textContent = "TU AÑO, OTRA VEZ";
     fitDeck();
     stageIntro(content, personEntry.slug);
-    preloadArt(1);
+    slides.forEach((_, i) => preloadArt(i + 1));
     return;
   }
   if (step < slides.length) {
@@ -376,7 +376,7 @@ function renderSlide() {
     return;
   }
   deck.className = "deck tone-dark closing";
-  content.innerHTML = `<h1 class="wish-title">Pide un deseo</h1><p class="wish-intro">Para que nos riamos.</p><form class="wish-form" id="wish-form"><label for="wish-input">Tu promesa para 2027</label><div class="wish-entry"><input id="wish-input" name="wish" maxlength="120" autocomplete="off" placeholder="Ir al gimnasio" required><button class="wish-send" type="submit">Lanzar <span aria-hidden="true">↗</span></button></div></form><p class="wish-privacy">No se guarda. Tampoco se cumple.</p><div class="wish-result" id="wish-result" aria-live="polite"></div><div class="eyebrow postcard-eyebrow">Tu postal de Año Nuevo · 2027</div><button class="postcard-preview" id="postcard-open" type="button" aria-label="Ver postal en grande" disabled><canvas id="postcard-canvas" width="1080" height="1350"></canvas></button><p class="sr-only">${esc(person.closing || "")}</p><div class="postcard-actions"><button class="postcard-download" id="postcard-share" type="button" hidden>Compartir postal ↗</button><button class="postcard-download is-secondary" id="postcard-download" type="button" disabled>Descargar ↓</button></div><dialog class="postcard-dialog" id="postcard-dialog" aria-label="Postal de Año Nuevo"><button class="postcard-close" id="postcard-close" type="button" aria-label="Cerrar">×</button><img id="postcard-large" alt="Postal de Año Nuevo 2027"><a class="postcard-download" id="postcard-download-large" download>Descargar postal PNG ↓</a></dialog><div class="end-links"><button type="button" id="replay">Volver a verlo ↻</button><a href="./">Ver a otra persona →</a></div>`;
+  content.innerHTML = `<h1 class="wish-title">Pide un deseo</h1><p class="wish-intro">Para que nos riamos.</p><form class="wish-form" id="wish-form"><label for="wish-input">Tu promesa para 2027</label><div class="wish-entry"><input id="wish-input" name="wish" maxlength="120" autocomplete="off" placeholder="Ir al gimnasio" required><button class="wish-send" type="submit">Lanzar <span aria-hidden="true">↗</span></button></div></form><p class="wish-privacy">No se guarda. Tampoco se cumple.</p><div class="wish-result" id="wish-result" aria-live="polite"></div><button type="button" class="party-button" id="shake-party">🎉 Agita el móvil (o toca aquí)</button><div class="eyebrow postcard-eyebrow">Tu postal de Año Nuevo · 2027</div><button class="postcard-preview" id="postcard-open" type="button" aria-label="Ver postal en grande" disabled><canvas id="postcard-canvas" width="1080" height="1350"></canvas></button><p class="sr-only">${esc(person.closing || "")}</p><div class="postcard-actions"><button class="postcard-download" id="postcard-share" type="button" hidden>Compartir postal ↗</button><button class="postcard-download is-secondary" id="postcard-download" type="button" disabled>Descargar ↓</button></div><dialog class="postcard-dialog" id="postcard-dialog" aria-label="Postal de Año Nuevo"><button class="postcard-close" id="postcard-close" type="button" aria-label="Cerrar">×</button><img id="postcard-large" alt="Postal de Año Nuevo 2027"><a class="postcard-download" id="postcard-download-large" download>Descargar postal PNG ↓</a></dialog><div class="end-links"><button type="button" id="replay">Volver a verlo ↻</button><a href="./">Ver a otra persona →</a></div>`;
   markSeen(personEntry.slug);
   document.getElementById("replay").addEventListener("click", () => advance());
   celebrate("bells");
@@ -384,6 +384,7 @@ function renderSlide() {
   fitBigText();
   wirePostcard();
   wireWishForm();
+  wireShake();
   playEndingSong();
   next.innerHTML = `Volver a verlo <span aria-hidden="true">↻</span>`;
   hint.textContent = "UN ÚLTIMO DESEO";
@@ -640,6 +641,7 @@ function advance(direction = 1) {
   transitioning = true;
   sfx(direction > 0 ? "whoosh" : "back");
   wipe(direction);
+  const tape = direction > 0 && step === -1 ? showTape() : null;
   if (direction > 0) {
     if (step === -1) startSongFromGesture();
     step = step >= slides.length ? -1 : step + 1;
@@ -648,7 +650,8 @@ function advance(direction = 1) {
   }
   deck.dataset.motion = direction > 0 ? "forward" : "back";
   deck.classList.add("is-leaving");
-  window.setTimeout(() => {
+  const arrive = () => {
+    tape?.layer.remove();
     renderSlide();
     deck.dataset.motion = direction > 0 ? "forward" : "back";
     deck.classList.add("is-arriving");
@@ -656,7 +659,9 @@ function advance(direction = 1) {
       deck.classList.remove("is-arriving");
       transitioning = false;
     }, 500);
-  }, 170);
+  };
+  if (tape) tape.done.then(arrive);
+  else window.setTimeout(arrive, 170);
 }
 
 function startPersonPage() {
@@ -736,7 +741,7 @@ if (!personEntry) {
   renderLanding();
 } else {
   const script = document.createElement("script");
-  script.src = `people/${encodeURIComponent(personEntry.slug)}.js?v=roast-18`;
+  script.src = `people/${encodeURIComponent(personEntry.slug)}.js?v=roast-20`;
   script.onload = startPersonPage;
   script.onerror = renderLanding;
   document.head.appendChild(script);

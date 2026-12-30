@@ -49,6 +49,18 @@ function sfx(name) {
   if (name === "pause") tone(440, 110, 0, 0.18, "triangle", 0.1);
   if (name === "resume") tone(160, 520, 0, 0.14, "triangle", 0.08);
   if (name === "roll") for (let i = 0; i < 30; i++) noise(i * 0.045, 0.05, 1900, 300, 0.08 + i * 0.006);
+  if (name === "tape") {
+    noise(0, 2.3, 900, 3600, 0.05, "bandpass");
+    for (let i = 0; i < 26; i++) tone(1500 - i * 40, 700 - i * 18, i * 0.085, 0.06, "square", 0.022);
+  }
+  if (name === "clunk") { noise(0, 0.08, 1800, 200, 0.3); tone(120, 50, 0, 0.16, "square", 0.2); }
+  if (name === "fireworks") [0, 0.23, 0.47, 0.7, 0.9].forEach((at, burst) => {
+    noise(at, 0.55, 1600, 90, 0.34);
+    tone(130, 35, at, 0.35, "sine", 0.22);
+    for (let i = 0; i < 7; i++) noise(at + 0.14 + Math.random() * 0.55, 0.03, 5000, 2200, 0.09, "highpass");
+    if (burst < 2) tone(600, 2000, at, 0.22, "sine", 0.04);
+  });
+  if (name === "alarm") for (let i = 0; i < 8; i++) { const at = i * 0.16 + (i > 3 ? 0.24 : 0); tone(1760, 1760, at, 0.11, "square", 0.22); tone(2217, 2217, at, 0.11, "square", 0.14); }
   if (name === "pop") tone(420, 900, 0, 0.09, "triangle");
   if (name === "right") [523, 659, 784, 1046].forEach((note, i) => tone(note, note, i * 0.08, 0.18, "triangle"));
   if (name === "wrong") { tone(220, 150, 0, 0.22, "sawtooth", 0.12); tone(180, 90, 0.22, 0.4, "sawtooth", 0.12); }

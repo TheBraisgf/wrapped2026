@@ -446,3 +446,37 @@ h1 { margin: 18px 0 12px; font-family: "Playfair Display", Georgia, serif; font-
 .zoom-dialog img { max-width: 100%; max-height: calc(100% - 60px); object-fit: contain; border-radius: 14px; animation: image-arrive .3s ease-out both; }
 .zoom-dialog button { min-height: 44px; padding: 0 20px; border: 1px solid #ffffff40; border-radius: 999px; background: #ffffff12; color: #fff; font: 700 13px "DM Sans", sans-serif; }
 .volume-cue { margin: 10px 0 0; color: var(--cream); font-size: 13px; font-weight: 700; text-align: center; }
+
+/* Cinta rebobinando antes de la primera diapositiva */
+.tape-fx { position: absolute; inset: 0; z-index: 10; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 16px; background: #05050a; cursor: pointer; }
+.tape-fx img { width: 100%; max-height: 64%; object-fit: contain; border-radius: 10px; filter: saturate(1.6) contrast(1.15); animation: tape-jump .27s steps(4) both; }
+.tape-fx::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(#0000 0 3px, #0006 3px 5px); pointer-events: none; }
+.tape-noise { position: absolute; left: 0; right: 0; top: 0; height: 9%; background: linear-gradient(#0000, #ffffff55 45%, #ff3b7a44 55%, #0000); animation: tape-track .8s linear infinite; }
+.tape-fx strong, .tape-fx time, .tape-fx small { position: absolute; z-index: 1; font-family: "Courier New", monospace; font-weight: 700; color: #fff; text-shadow: 2px 0 #ff3b7a, -2px 0 #3be8ff; }
+.tape-fx strong { top: 9%; left: 22px; font-size: 28px; }
+.tape-fx time { bottom: 12%; right: 22px; font-size: 24px; }
+.tape-fx small { bottom: 22px; left: 0; right: 0; text-align: center; font-size: 12px; opacity: .7; }
+.tape-fx.is-play img { filter: none; }
+.tape-fx.is-play .tape-noise { display: none; }
+@keyframes tape-jump { 0% { transform: translate(0, 14%) skewX(-9deg); } 35% { transform: translate(-3%, -3%) skewX(4deg); } 100% { transform: none; } }
+@keyframes tape-track { from { transform: translateY(1200%); } to { transform: translateY(-100%); } }
+
+/* Petardos del final */
+.party-button { flex: none; width: 100%; min-height: 48px; margin: 10px 0 4px; border: 0; border-radius: 999px; background: linear-gradient(135deg, #ffe7a7, #ff9dcc); color: #34203a; font: 800 14px "DM Sans", sans-serif; cursor: pointer; }
+.party-fx { position: fixed; inset: 0; z-index: 26; width: 100%; height: 100%; pointer-events: none; }
+
+/* Cuenta atrás de fin de año y felicitación */
+.countdown { position: relative; z-index: 2; flex: none; align-self: center; margin-top: 8px; padding: 3px 12px; border: 1px solid #ffffff26; border-radius: 999px; background: #0004; color: #ffe7a7; font-size: 11px; font-weight: 800; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+.countdown + .progress { margin-top: 8px; }
+.countdown.is-close { color: #fff; background: #c8324a; animation: big-breathe 1s ease-in-out infinite; }
+.countdown.is-done { color: #34203a; background: linear-gradient(135deg, #ffe7a7, #ff9dcc); }
+.newyear { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; padding: 24px; border: 0; background: radial-gradient(circle at 50% 40%, #5a2d68, #0d0b16 75%); color: #fff; text-align: center; overflow: hidden; }
+.newyear[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+.newyear i { font-style: normal; font-size: 72px; animation: newyear-ring .18s ease-in-out infinite alternate; }
+.newyear strong { font-family: "Playfair Display", Georgia, serif; font-size: clamp(56px, 19vw, 96px); line-height: .95; color: #ffe7a7; text-shadow: 0 0 30px #ff9dcc; animation: newyear-grow .8s ease-in-out infinite alternate; }
+.newyear p { margin: 0; font-size: 16px; }
+.newyear button { min-height: 52px; padding: 0 30px; border: 0; border-radius: 999px; background: #fffaf0; color: #34203a; font: 800 15px "DM Sans", sans-serif; cursor: pointer; }
+@keyframes newyear-ring { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+@keyframes newyear-grow { from { transform: scale(.94); } to { transform: scale(1.06); } }
+
+.content.tighter .quiz button { min-height: 35px; padding-block: 3px; }

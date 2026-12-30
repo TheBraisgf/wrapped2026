@@ -1,6 +1,7 @@
 window.WRAPPED_PERSON = {
   name: "Brais",
-  intro: "Casado, 28 años y convencido de que tienes 30. Vamos a repasar el expediente.",
+  intro:
+    "Casado, 28 años y convencido de que tienes 30. Vamos a repasar el expediente.",
   slides: [
     {
       eyebrow: "EL HITO",
@@ -36,7 +37,11 @@ window.WRAPPED_PERSON = {
       emojis: "👴 🦯 📅 🙄",
       quiz: {
         question: "¿Cuántos años tiene Brais?",
-        options: ["28", "30, ya es viejo", "Los que le convengan para quejarse"],
+        options: [
+          "28",
+          "30, ya es viejo",
+          "Los que le convengan para quejarse",
+        ],
         answer: 0,
         comeback: "Veintiocho. Lo pone en el DNI, por mucho que protestes.",
       },
@@ -44,17 +49,20 @@ window.WRAPPED_PERSON = {
     {
       eyebrow: "FRASE MÁS REPETIDA",
       big: "UN CAN",
-      headline: "«Se fora un can, xa achantaba»",
+      headline: "«Se fora un can, xa me chantaba»",
       body: "La dices demasiadas veces, porque no encuentras las cosas ni teniéndolas delante de las narices.",
       tone: "lime",
       emojis: "🐶 👃 🔎 🤦",
-      reveal: { button: "¿Dónde estaba?", text: "Delante. Justo delante. Como siempre." },
+      reveal: {
+        button: "¿Dónde estaba?",
+        text: "Delante. Justo delante. Como siempre.",
+      },
     },
     {
       eyebrow: "CREADOR DE CONTENIDO",
-      big: "10",
-      headline: "Regresos triunfales. Y diez retiradas.",
-      body: "Unas diez veces has vuelto a los vídeos, y siempre has parado. Los directos, exactamente igual.",
+      big: "37",
+      headline: "Regresos triunfales. Y 37 retiradas.",
+      body: "Unas 37 veces has vuelto a los vídeos, y siempre has parado. Los directos, exactamente igual.",
       tone: "orange",
       emojis: "🎥 🔴 ⏸️ 👋",
       visual: {
@@ -96,5 +104,6 @@ window.WRAPPED_PERSON = {
       visual: { type: "meter", value: 0, label: "Faltas por «me da pereza»" },
     },
   ],
-  closing: "Gracias por casarte conmigo, viejo de 28. El año que viene, encuentra algo a la primera. Noa.",
+  closing:
+    "Gracias por casarte conmigo, viejo de 28. El año que viene, encuentra algo a la primera. Noa.",
 };
