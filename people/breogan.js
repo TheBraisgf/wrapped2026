@@ -1,139 +1,23 @@
 window.WRAPPED_PERSON = {
-  "name": "Breogán",
-  "subtitle": "El hermano mayor del caos",
-  "intro": "Tu 2026 mezcló planes inesperados, confianza de sobra y una entrada siempre memorable.",
-  "slides": [
-    {
-      "eyebrow": "CONFIANZA EN EL PLAN",
-      "big": "100%",
-      "headline": "Seguridad antes de ver los detalles",
-      "body": "La logística ya se resolverá. Probablemente.",
-      "tone": "lime",
-      "visual": {
-        "type": "meter",
-        "value": 100,
-        "label": "Confianza al decir «yo me encargo»"
-      }
-    },
-    {
-      "eyebrow": "TU EXPRESIÓN MÁS USADA",
-      "big": "«YA VOY»",
-      "headline": "La puntualidad experimental",
-      "body": "Una frase flexible, con distintas interpretaciones según el contexto.",
-      "tone": "pink",
-      "visual": {
-        "type": "ring",
-        "value": 89,
-        "label": "Veces que «ya voy» significó pronto"
-      }
-    },
-    {
-      "eyebrow": "MODO DE JUEGO",
-      "big": "IMPROVISAR",
-      "headline": "El plan aparece sobre la marcha",
-      "body": "A veces primero llega la aventura y después el grupo de WhatsApp.",
-      "tone": "orange",
-      "visual": {
-        "type": "bars",
-        "items": [
-          {
-            "label": "Planear",
-            "value": 32
-          },
-          {
-            "label": "Improvisar",
-            "value": 96
-          },
-          {
-            "label": "Contarlo luego",
-            "value": 84
-          }
-        ]
-      }
-    },
-    {
-      "eyebrow": "MOMENTOS DESTACADOS",
-      "big": "TOP 3",
-      "headline": "Entradas con energía propia",
-      "body": "No hace falta presentación cuando ya se te ha oído llegar.",
-      "tone": "blue",
-      "visual": {
-        "type": "ranking",
-        "items": [
-          "«Tengo una idea»",
-          "Llegar con una historia",
-          "Cambiar el plan"
-        ]
-      }
-    },
-    {
-      "eyebrow": "TU SUPERPODER",
-      "big": "RESOLVER",
-      "headline": "Salir del paso con estilo",
-      "body": "El plan B aparece cuando el plan A ya está viviendo su propia vida.",
-      "tone": "lime",
-      "visual": {
-        "type": "meter",
-        "value": 86,
-        "label": "Capacidad de improvisación"
-      }
-    },
-    {
-      "eyebrow": "ESTADÍSTICA DEL GRUPO",
-      "big": "4",
-      "headline": "Ideas nuevas por sobremesa",
-      "body": "La mitad empieza con «escucha, se me ha ocurrido».",
-      "tone": "pink",
-      "visual": {
-        "type": "bars",
-        "items": [
-          {
-            "label": "Ideas lanzadas",
-            "value": 10
-          },
-          {
-            "label": "Planes iniciados",
-            "value": 7
-          },
-          {
-            "label": "Detalles leídos",
-            "value": 3
-          }
-        ]
-      }
-    },
-    {
-      "eyebrow": "LOGRO DESBLOQUEADO",
-      "big": "BOSS",
-      "headline": "Jefe final de la familia",
-      "body": "Difícil de predecir. Imposible de ignorar.",
-      "tone": "orange",
-      "visual": {
-        "type": "ring",
-        "value": 95,
-        "label": "Energía de personaje principal"
-      }
-    },
-    {
-      "eyebrow": "TU RESUMEN 2026",
-      "big": "SIN GUION",
-      "headline": "Y aun así, buena historia",
-      "body": "Que nunca falte alguien dispuesto a convertir un día normal en anécdota.",
-      "tone": "blue",
-      "visual": {
-        "type": "ranking",
-        "items": [
-          "Una idea inesperada",
-          "Una llegada triunfal",
-          "Una historia para repetir"
-        ]
-      }
-    }
+  name: "Breogán",
+  intro: "Un año de ideas brillantes. Alguna incluso se pensó antes de decirla.",
+  slides: [
+    { eyebrow: "CONFIANZA EN EL PLAN", big: "100%", headline: "Seguridad total. Información: ninguna.", body: "Dices «yo me encargo» con tal calma que tardamos una hora en entrar en pánico.", tone: "lime",
+      visual: { type: "bars", items: [ { label: "Confianza", value: 100 }, { label: "Plan", value: 3 }, { label: "Remordimiento", value: 1 } ] } },
+    { eyebrow: "TU EXPRESIÓN MÁS USADA", big: "«YA VOY»", headline: "Traducción: todavía no has salido", body: "Científicos de Santiago siguen intentando medir cuánto dura un «ya». Van por los 45 minutos.", tone: "pink",
+      quiz: { question: "Cuando dices «ya voy», ¿dónde estás?", options: ["Llegando", "Buscando las zapatillas", "Sin levantarte"], answer: 2, comeback: "Ni levantarte. Y lo dices con voz de ir corriendo, que tiene mérito." } },
+    { eyebrow: "MODO DE JUEGO", big: "IMPROVISAR", headline: "El plan se entera de que existe cuando ya ha pasado", body: "Primero vas, después preguntas y al final creas el grupo de WhatsApp.", tone: "orange",
+      visual: { type: "ranking", items: ["Salir de casa", "Preguntar a dónde", "Pedir que te recojan"] } },
+    { eyebrow: "ENTRADA TRIUNFAL", big: "¡PUM!", headline: "Se te oye antes de que aparques", body: "No hace falta timbre. El vecindario ya sabe que has llegado y que traes una historia.", tone: "blue",
+      visual: { type: "meter", value: 99, label: "Decibelios de saludo" } },
+    { eyebrow: "SOBREMESA", big: "4", headline: "Negocios millonarios por café", body: "Todos empiezan con «escucha, escucha» y mueren antes de que llegue la cuenta.", tone: "lime",
+      notifications: [ { app: "Breogán", text: "Tengo una idea" }, { app: "Breogán", text: "Esta vez es buena" }, { app: "Banco", text: "Por favor, no." } ] },
+    { eyebrow: "TU SUPERPODER", big: "CAER DE PIE", headline: "No sabemos cómo, pero sale bien", body: "Es el método menos recomendado del mundo y, qué rabia, funciona.", tone: "pink",
+      reveal: { button: "Ver el secreto de la técnica", text: "No hay técnica. Alguien de la familia lo arregla por detrás. De nada." } },
+    { eyebrow: "LOGRO DESBLOQUEADO", big: "BOSS", headline: "Jefe final de la familia", body: "Difícil de predecir, imposible de ignorar y sin manual de instrucciones.", tone: "orange", stamp: "Sin guion",
+      visual: { type: "ring", value: 95, label: "Energía de personaje principal" } },
+    { eyebrow: "TU RESUMEN 2026", big: "LEYENDA", headline: "Cero planificación, mil anécdotas", body: "Si algún año llegas puntual, llamamos a emergencias.", tone: "blue",
+      visual: { type: "ranking", items: ["La idea", "El lío", "La historia que cuentas fatal de bien"] } },
   ],
-  "closing": "Gracias por ponerle energía al año. El próximo plan improvisado ya tiene protagonista.",
-  "finalMedia": {
-    "type": "photo",
-    "src": "",
-    "poster": ""
-  }
+  closing: "Que 2027 te traiga planes con horario. No los vas a cumplir, pero tenlos.",
 };

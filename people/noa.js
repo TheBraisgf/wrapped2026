@@ -1,139 +1,23 @@
 window.WRAPPED_PERSON = {
-  "name": "Noa",
-  "subtitle": "La protagonista con paciencia legendaria",
-  "intro": "Un año más de aventuras, planes espontáneos y momentos que se quedaron contigo.",
-  "slides": [
-    {
-      "eyebrow": "EL AÑO EN RECUERDOS",
-      "big": "1000+",
-      "headline": "Momentos compartidos",
-      "body": "Algunos estaban en el calendario. Los mejores aparecieron sin avisar.",
-      "tone": "lime",
-      "visual": {
-        "type": "meter",
-        "value": 100,
-        "label": "Momentos para revivir"
-      }
-    },
-    {
-      "eyebrow": "TOP PERSONA DEL AÑO",
-      "big": "BRAIS",
-      "headline": "Aparición estelar recurrente",
-      "body": "En planes, conversaciones y preguntas que perfectamente podían esperar.",
-      "tone": "pink",
-      "visual": {
-        "type": "ring",
-        "value": 99,
-        "label": "Probabilidad de que Brais salga en la historia"
-      }
-    },
-    {
-      "eyebrow": "PLANES QUE SÍ PASARON",
-      "big": "TOP 3",
-      "headline": "Pequeñas aventuras, gran recuerdo",
-      "body": "La escala no importa tanto como con quién te pasó.",
-      "tone": "orange",
-      "visual": {
-        "type": "bars",
-        "items": [
-          {
-            "label": "Planear algo",
-            "value": 78
-          },
-          {
-            "label": "Improvisar mejor",
-            "value": 93
-          },
-          {
-            "label": "Reírse luego",
-            "value": 100
-          }
-        ]
-      }
-    },
-    {
-      "eyebrow": "TU SUPERPODER",
-      "big": "PACIENCIA S+",
-      "headline": "Aguantar mis ideas",
-      "body": "Una capacidad que debería estar reconocida por la UNESCO.",
-      "tone": "blue",
-      "visual": {
-        "type": "ranking",
-        "items": [
-          "Escuchar el pitch",
-          "Mejorar el plan",
-          "Venir igualmente"
-        ]
-      }
-    },
-    {
-      "eyebrow": "ESTADÍSTICA COMPARTIDA",
-      "big": "2",
-      "headline": "Personas diciendo «¿y si…?»",
-      "body": "Y de alguna forma siempre acabamos haciendo algo divertido.",
-      "tone": "lime",
-      "visual": {
-        "type": "meter",
-        "value": 92,
-        "label": "Química para convertir ideas en plan"
-      }
-    },
-    {
-      "eyebrow": "BANDA SONORA DEL AÑO",
-      "big": "EN BUCLE",
-      "headline": "Conversaciones que se alargan",
-      "body": "El tema empieza siendo uno y termina en un plan nuevo.",
-      "tone": "pink",
-      "visual": {
-        "type": "bars",
-        "items": [
-          {
-            "label": "Ideas",
-            "value": 95
-          },
-          {
-            "label": "Risas",
-            "value": 98
-          },
-          {
-            "label": "Despedirse",
-            "value": 26
-          }
-        ]
-      }
-    },
-    {
-      "eyebrow": "PREMIO DEL AÑO",
-      "big": "LEGENDARIA",
-      "headline": "Compañera de aventuras",
-      "body": "Haces que incluso lo improvisado tenga sentido.",
-      "tone": "orange",
-      "visual": {
-        "type": "ring",
-        "value": 100,
-        "label": "Nivel de compañera de equipo"
-      }
-    },
-    {
-      "eyebrow": "TU RESUMEN 2026",
-      "big": "MI FAVORITO",
-      "headline": "Un año que sabe a nosotros",
-      "body": "De todos los planes, el mejor es seguir haciendo equipo contigo.",
-      "tone": "blue",
-      "visual": {
-        "type": "ranking",
-        "items": [
-          "Aventuras pequeñas",
-          "Risas grandes",
-          "Más años juntos"
-        ]
-      }
-    }
+  name: "Noa",
+  intro: "Un año entero escuchando «tengo una idea». Y aquí sigues.",
+  slides: [
+    { eyebrow: "DATO DEL AÑO", big: "1000+", headline: "Veces que escuchaste «oye, ¿y si…?»", body: "A partir de la 200 ya contestabas «vale» sin mirar. Así se han aprobado cosas muy graves.", tone: "lime",
+      visual: { type: "bars", items: [ { label: "Ideas de Brais", value: 1000 }, { label: "Escuchadas", value: 640 }, { label: "Viables", value: 3 } ] } },
+    { eyebrow: "TOP PERSONA DEL AÑO", big: "BRAIS", headline: "Ganó sin competencia y haciendo trampas", body: "Es lo que pasa cuando el ganador programa la web.", tone: "pink",
+      reveal: { button: "Ver quién quedó en segundo puesto", text: "Brais otra vez. La votación ha sido muy limpia." } },
+    { eyebrow: "TU SUPERPODER", big: "PACIENCIA", headline: "Nivel: santidad con solicitud en trámite", body: "El Vaticano está revisando tu caso. Falta un milagro: que Brais termine algo.", tone: "orange",
+      visual: { type: "meter", value: 99, label: "Progreso de la canonización" } },
+    { eyebrow: "TRADUCTOR SIMULTÁNEO", big: "«5 MINUTOS»", headline: "Tú ya sabes que son dos horas", body: "Has aprendido a cenar antes, a no preguntar y a mirar con esa cara.", tone: "blue",
+      quiz: { question: "«Cariño, mira lo que he hecho». ¿Qué viene después?", options: ["Algo rápido y útil", "Una demo de 40 minutos", "Un regalo"], answer: 1, comeback: "Cuarenta minutos con turno de preguntas. Y falla justo al enseñarlo." } },
+    { eyebrow: "DESPEDIDAS", big: "0", headline: "Despedidas en menos de media hora", body: "Te levantas, coges el abrigo, dices adiós… y empiezas otro tema en la puerta.", tone: "lime",
+      visual: { type: "ranking", items: ["«Bueno, nos vamos»", "«Ah, una cosa»", "«¿Cenamos aquí ya?»"] } },
+    { eyebrow: "NOTIFICACIONES", big: "¡PING!", headline: "Tu móvil pide vacaciones", body: "Ningún algoritmo había visto tanta idea a deshoras.", tone: "pink",
+      notifications: [ { app: "Brais · 02:14", text: "¿Estás despierta? Se me ha ocurrido una cosa" }, { app: "Brais · 02:15", text: "Es buena de verdad" }, { app: "Brais · 02:16", text: "Vale, ya la he comprado" } ] },
+    { eyebrow: "PREMIO DEL AÑO", big: "SANTA NOA", headline: "Patrona de los proyectos a medias", body: "Se te reza cuando algo no compila y cuando alguien abre otra pestaña.", tone: "orange", stamp: "Canonizada",
+      visual: { type: "ring", value: 100, label: "Aguante demostrado" } },
+    { eyebrow: "TU RESUMEN 2026", big: "MI FAVORITO", headline: "De todas mis ideas, tú eres la que salió bien", body: "Sí, se puede llorar. Pero poco, que todavía queda el deseo y es un desastre.", tone: "blue",
+      visual: { type: "ranking", items: ["Aventuras pequeñas", "Risas grandes", "Más años juntos"] } },
   ],
-  "closing": "Mi parte favorita de cualquier año es compartirlo contigo. Que el siguiente venga lleno de historias nuestras.",
-  "finalMedia": {
-    "type": "photo",
-    "src": "",
-    "poster": ""
-  }
+  closing: "Mi parte favorita del año es compartirlo contigo. Que en 2027 sigas diciendo «vale».",
 };

@@ -11,7 +11,8 @@ const audioToggle = document.getElementById("audio-toggle");
 const personBadge = document.getElementById("person-badge");
 const edition = document.querySelector(".edition");
 const AUDIO_PLAYLIST = "assets/audio/playlist.json";
-const FALLBACK_AUDIO = "assets/audio/rebobinado-2026.mp3";
+const FALLBACK_AUDIO = "assets/audio/cumbia-navidad.mp3";
+const MUSIC_VOLUME = 0.6;
 const ENDING_AUDIO = "assets/audio/auron-navidad.mp3";
 let person = null;
 let step = -1;
@@ -40,13 +41,13 @@ function initials(name) {
   return name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase();
 }
 function imagePath(index) { return `assets/slides/${personEntry.slug}-${String(index).padStart(2, "0")}.webp`; }
-function avatarImagePath(slug) { return `assets/slides/${slug}-00.png`; }
+function avatarImagePath(slug) { return `assets/slides/${slug}-00.webp`; }
 function activateAvatars(root) {
   root.querySelectorAll("[data-avatar-src]").forEach(image => {
     image.addEventListener("error", () => {
       if (!image.dataset.webpFallback) {
         image.dataset.webpFallback = "true";
-        image.src = image.dataset.avatarSrc.replace(/\.png$/, ".webp");
+        image.src = image.dataset.avatarSrc.replace(/\.webp$/, ".png");
       } else {
         image.hidden = true;
       }
@@ -74,8 +75,20 @@ function fitBigText() {
   });
 }
 function renderSlideImage(index, alt) {
-  const src = imagePath(index);
-  return `<figure class="slide-art"><img src="${src}" alt="${esc(alt)}" loading="lazy" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true"><figcaption>Imagen pendiente · ${src}</figcaption></figure>`;
+  const base = imagePath(index).replace(/\.webp$/, "");
+  return `<figure class="slide-art" hidden><img data-art="${base}" alt="${esc(alt)}"></figure>`;
+}
+function activateSlideArt(root) {
+  root.querySelectorAll("img[data-art]").forEach(image => {
+    const extensions = ["webp", "png", "jpg"];
+    let attempt = 0;
+    image.addEventListener("load", () => { image.parentElement.hidden = false; });
+    image.addEventListener("error", () => {
+      attempt += 1;
+      if (attempt < extensions.length) image.src = `${image.dataset.art}.${extensions[attempt]}`;
+    });
+    image.src = `${image.dataset.art}.${extensions[0]}`;
+  });
 }
 
 function renderLanding() {
@@ -163,7 +176,7 @@ function updateSongEnvelope() {
   const fadeOut = Number.isFinite(song.duration)
     ? Math.min(1, Math.max(0, (song.duration - song.currentTime) / fade))
     : 1;
-  song.volume = Math.min(fadeIn, fadeOut);
+  song.volume = Math.min(fadeIn, fadeOut) * MUSIC_VOLUME;
 }
 
 function startSongEnvelope() {
@@ -293,12 +306,14 @@ function renderSlide() {
   const total = slides.length + 2;
   progress.innerHTML = Array.from({ length: total }, (_, i) => `<span class="bar"><b style="width:${i <= step + 1 ? 100 : 0}%"></b></span>`).join("");
   footer.hidden = false;
+  content.classList.remove("is-slide");
+  clearEffects();
   if (step === -1) {
     resumeRandomSongs();
     deck.className = "deck tone-dark cover person-cover";
     deck.style.setProperty("--person-hue", personColor(personEntry.slug));
     renderPersonBadge(personEntry.slug, person.name);
-    content.innerHTML = `<div class="intro-orbit" aria-hidden="true"><i></i><i></i><i></i><span class="person-avatar"><b>${esc(initials(person.name))}</b><img data-avatar-src="${avatarImagePath(personEntry.slug)}" alt=""></span><b class="spark spark-a">✦</b><b class="spark spark-b">✧</b><b class="spark spark-c">✦</b></div><div class="eyebrow">Tu rebobinado personal · 2026</div><div class="big intro-year">2026<em>.</em></div><h1 class="intro-name">${esc(person.name)}<br><span>ESTE FUE TU AÑO</span></h1><p>${esc(person.intro)}</p><div class="host-label">Una edición de Noa y Brais</div><div class="soundwave" aria-hidden="true">${Array.from({ length: 25 }, (_, i) => `<i style="--i:${i};--height:${20 + ((i * 37) % 70)}%"></i>`).join("")}</div><div class="swipe-cue"><span class="swipe-hand" aria-hidden="true">☝</span><strong>Desliza para empezar</strong><small>← desliza → <span class="desktop-cue">· usa también las flechas del teclado</span></small></div>`;
+    content.innerHTML = `<div class="intro-orbit" aria-hidden="true"><i></i><i></i><i></i><span class="person-avatar"><b>${esc(initials(person.name))}</b><img data-avatar-src="${avatarImagePath(personEntry.slug)}" alt=""></span><b class="spark spark-a">✦</b><b class="spark spark-b">✧</b><b class="spark spark-c">✦</b></div><div class="eyebrow">Tu rebobinado personal · 2026</div><div class="big intro-year">2026<em>.</em></div><h1 class="intro-name">${esc(person.name)}<br><span>ESTE FUE TU AÑO</span></h1><p>${esc(person.intro)}</p><div class="host-label">Una edición de Noa y Brais</div><div class="soundwave" aria-hidden="true">${Array.from({ length: 25 }, (_, i) => `<i style="--i:${i};--height:${20 + ((i * 37) % 70)}%"></i>`).join("")}</div><div class="swipe-cue"><span class="swipe-hand" aria-hidden="true">☝</span><strong>Desliza o toca para empezar</strong><small>← desliza → <span class="desktop-cue">· con ratón, haz clic</span></small></div>`;
     activateAvatars(content);
     fitBigText();
     next.innerHTML = `Empezar <span aria-hidden="true">→</span>`;
@@ -309,14 +324,19 @@ function renderSlide() {
     resumeRandomSongs();
     const slide = slides[step];
     deck.className = `deck tone-${slide.tone}`;
-    content.innerHTML = `<div class="eyebrow">${esc(slide.eyebrow)}</div>${renderSlideImage(step + 1, `${person.name}: ${slide.headline}`)}<div class="big">${esc(slide.big)}</div><h1>${esc(slide.headline)}</h1><p>${esc(slide.body)}</p>${renderVisual(slide.visual)}`;
+    content.innerHTML = `<div class="eyebrow">${esc(slide.eyebrow)}</div>${renderSlideImage(step + 1, `${person.name}: ${slide.headline}`)}<div class="big">${esc(slide.big)}</div><h1>${esc(slide.headline)}</h1><p>${esc(slide.body)}</p>${renderVisual(slide.visual)}${renderExtras(slide)}`;
+    content.classList.add("is-slide");
+    activateSlideArt(content);
     fitBigText();
+    activateExtras(content, slide);
     next.innerHTML = `${step === slides.length - 1 ? "Ver el final" : "Continuar"} <span aria-hidden="true">→</span>`;
     hint.textContent = `${step + 1} / ${slides.length}`;
     return;
   }
   deck.className = "deck tone-dark closing";
-  content.innerHTML = `<div class="eyebrow">TU POSTAL DE AÑO NUEVO · 2027</div><button class="postcard-preview" id="postcard-open" type="button" aria-label="Ver postal en grande" disabled><canvas id="postcard-canvas" width="1200" height="800"></canvas><span class="postcard-zoom">Ver en grande ⤢</span></button><div class="postcard-actions"><button class="postcard-download" id="postcard-download" type="button" disabled>Descargar postal PNG ↓</button></div><dialog class="postcard-dialog" id="postcard-dialog" aria-label="Postal de Año Nuevo"><button class="postcard-close" id="postcard-close" type="button" aria-label="Cerrar">×</button><img id="postcard-large" alt="Postal de Año Nuevo 2027"><a class="postcard-download" id="postcard-download-large" download>Descargar postal PNG ↓</a></dialog><h1 class="wish-title">Pide un deseo. Nos reímos después.</h1><p class="wish-intro">Escríbelo. El universo ya tiene dudas sobre tus capacidades para cumplirlo.</p><form class="wish-form" id="wish-form"><label for="wish-input">Tu promesa imposible para 2027</label><div class="wish-entry"><input id="wish-input" name="wish" maxlength="120" autocomplete="off" placeholder="Dejar de procrastinar…" required><button class="wish-send" type="submit">Lanzar al desastre <span aria-hidden="true">↗</span></button></div></form><p class="wish-privacy">Sin registro, sin piedad y sin posibilidad de reclamar al destino.</p><div class="wish-result" id="wish-result" aria-live="polite"></div>`;
+  content.innerHTML = `<div class="eyebrow">TU POSTAL DE AÑO NUEVO · 2027</div><button class="postcard-preview" id="postcard-open" type="button" aria-label="Ver postal en grande" disabled><canvas id="postcard-canvas" width="1200" height="800"></canvas><span class="postcard-zoom">Ver en grande ⤢</span></button><div class="postcard-actions"><button class="postcard-download" id="postcard-download" type="button" disabled>Descargar postal PNG ↓</button></div><p class="closing-message">${esc(person.closing || "")}</p><dialog class="postcard-dialog" id="postcard-dialog" aria-label="Postal de Año Nuevo"><button class="postcard-close" id="postcard-close" type="button" aria-label="Cerrar">×</button><img id="postcard-large" alt="Postal de Año Nuevo 2027"><a class="postcard-download" id="postcard-download-large" download>Descargar postal PNG ↓</a></dialog><h1 class="wish-title">Pide un deseo. Nos reímos después.</h1><p class="wish-intro">Escríbelo. El universo ya tiene dudas sobre tus capacidades para cumplirlo.</p><form class="wish-form" id="wish-form"><label for="wish-input">Tu promesa imposible para 2027</label><div class="wish-entry"><input id="wish-input" name="wish" maxlength="120" autocomplete="off" placeholder="Dejar de procrastinar…" required><button class="wish-send" type="submit">Lanzar al desastre <span aria-hidden="true">↗</span></button></div></form><p class="wish-privacy">Sin registro, sin piedad y sin posibilidad de reclamar al destino.</p><div class="wish-result" id="wish-result" aria-live="polite"></div><div class="end-links"><button type="button" id="replay">Volver a verlo ↻</button><a href="./">Ver a otra persona →</a></div>`;
+  document.getElementById("replay").addEventListener("click", () => advance());
+  celebrate();
   fitBigText();
   wirePostcard();
   wireWishForm();
@@ -392,20 +412,20 @@ function wirePostcard() {
     context.textBaseline = "alphabetic";
     context.fillStyle = "#f6d590";
     context.font = "700 32px 'DM Sans', sans-serif";
-    context.fillText("UN RECUERDO PARA", 570, 245);
+    context.fillText("UN RECUERDO PARA", 570, 170);
     context.fillStyle = "#fffaf0";
     context.font = "800 62px 'DM Sans', sans-serif";
-    context.fillText(person.name.toLocaleUpperCase("es"), 570, 325, 550);
+    context.fillText(person.name.toLocaleUpperCase("es"), 570, 250, 550);
     context.fillStyle = "#f6d590";
     context.font = "800 57px 'DM Sans', sans-serif";
-    context.fillText("¡FELIZ AÑO", 570, 435);
-    context.fillText("NUEVO!", 570, 505);
+    context.fillText("¡FELIZ AÑO", 570, 350);
+    context.fillText("NUEVO!", 570, 420);
     context.fillStyle = "#fffaf0";
     context.font = "800 126px 'DM Sans', sans-serif";
-    context.fillText("2027", 570, 645);
+    context.fillText("2027", 570, 555);
     context.fillStyle = "#ffffffbd";
-    context.font = "500 23px 'DM Sans', sans-serif";
-    context.fillText("Que venga lleno de buenos momentos", 570, 705);
+    context.font = "600 30px 'DM Sans', sans-serif";
+    wrapText(context, person.closing || "Que venga lleno de buenos momentos", 570, 625, 560, 38);
     if (ready) {
       preview.disabled = false;
       download.disabled = false;
@@ -456,8 +476,8 @@ function wirePostcard() {
 
   draw();
   loadAvatar([
-    `assets/slides/${personEntry.slug}-00.png`,
     `assets/slides/${personEntry.slug}-00.webp`,
+    `assets/slides/${personEntry.slug}-00.png`,
   ]);
 }
 
@@ -559,6 +579,7 @@ function wireWishForm() {
     const wish = input.value.trim();
     if (!wish) return;
     const fate = pickRandomFate(fates);
+    sfx("destroy");
     const twist = fate.rewrite
       ? `<div class="wish-rewrite"><span>LA IA HA DECIDIDO POR TI</span><strong>“${esc(fate.rewrite)}”</strong><small>Reescritura automática · 0% de sentido común</small></div>`
       : fate.checkout
@@ -588,6 +609,7 @@ let transitioning = false;
 function advance(direction = 1) {
   if (transitioning) return;
   transitioning = true;
+  sfx("whoosh");
   if (direction > 0) {
     if (step === -1) startSongFromGesture();
     step = step >= slides.length ? -1 : step + 1;
@@ -633,22 +655,42 @@ function startPersonPage() {
       song.pause();
       setAudioPlaying(false);
     }
+    setSfxMuted(userPausedAudio);
   });
   renderSlide();
   window.addEventListener("resize", fitBigText);
   tryAutoplayOnEntry();
   next.hidden = true;
   document.addEventListener("keydown", event => {
-    if (event.target.closest("input, textarea, select, button")) return;
+    if (event.target.closest("input, textarea, select")) return;
+    if (event.key === " " && event.target.closest("button, a")) return;
     if (event.key === "ArrowRight" || event.key === " ") { event.preventDefault(); advance(); }
     if (event.key === "ArrowLeft") advance(-1);
   });
+  const INTERACTIVE = "a, button, input, label, form, dialog, .quiz, .wish-result";
   let startX = 0;
-  deck.addEventListener("touchstart", event => { startX = event.changedTouches[0].clientX; }, { passive: true });
-  deck.addEventListener("touchend", event => {
-    const distance = event.changedTouches[0].clientX - startX;
-    if (Math.abs(distance) > 55) advance(distance < 0 ? 1 : -1);
+  let startY = 0;
+  let swiped = false;
+  deck.addEventListener("touchstart", event => {
+    startX = event.changedTouches[0].clientX;
+    startY = event.changedTouches[0].clientY;
+    swiped = false;
   }, { passive: true });
+  deck.addEventListener("touchend", event => {
+    if (event.target.closest("input, dialog")) return;
+    const distanceX = event.changedTouches[0].clientX - startX;
+    const distanceY = event.changedTouches[0].clientY - startY;
+    if (Math.abs(distanceX) > 55 && Math.abs(distanceX) > Math.abs(distanceY) * 1.5) {
+      swiped = true;
+      advance(distanceX < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+  // Click or tap: right side advances, left edge goes back. Not on the final screen.
+  deck.addEventListener("click", event => {
+    if (swiped || step >= slides.length || event.target.closest(INTERACTIVE)) return;
+    const box = deck.getBoundingClientRect();
+    advance(event.clientX - box.left < box.width * 0.28 ? -1 : 1);
+  });
 }
 
 if (!personEntry) {

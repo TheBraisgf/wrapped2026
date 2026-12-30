@@ -1,139 +1,23 @@
 window.WRAPPED_PERSON = {
-  "name": "Ana Karla",
-  "subtitle": "La invitada que ya es parte del lore",
-  "intro": "Llegaste como invitada y este año ya estabas dentro de todas las historias importantes.",
-  "slides": [
-    {
-      "eyebrow": "INTEGRACIÓN FAMILIAR",
-      "big": "100%",
-      "headline": "Ya eres parte del lore",
-      "body": "Has desbloqueado referencias que no aparecen en ningún manual.",
-      "tone": "lime",
-      "visual": {
-        "type": "meter",
-        "value": 100,
-        "label": "Nivel de integración en el grupo"
-      }
-    },
-    {
-      "eyebrow": "TU HABILIDAD MÁS FUERTE",
-      "big": "DIPLOMACIA",
-      "headline": "Leer la sala como una experta",
-      "body": "Talento clave cuando una conversación familiar toma un giro inesperado.",
-      "tone": "pink",
-      "visual": {
-        "type": "ring",
-        "value": 94,
-        "label": "Tacto en sobremesas intensas"
-      }
-    },
-    {
-      "eyebrow": "TEMAS DESBLOQUEADOS",
-      "big": "TOP 3",
-      "headline": "Ahora entiendes estas referencias",
-      "body": "Nombres, anécdotas y capítulos anteriores: ya tienes el contexto.",
-      "tone": "orange",
-      "visual": {
-        "type": "bars",
-        "items": [
-          {
-            "label": "Historias antiguas",
-            "value": 88
-          },
-          {
-            "label": "Chistes internos",
-            "value": 91
-          },
-          {
-            "label": "Apodos secretos",
-            "value": 74
-          }
-        ]
-      }
-    },
-    {
-      "eyebrow": "TU PAPEL EN EL EQUIPO",
-      "big": "ALIADA",
-      "headline": "Siempre en el lado bueno del caos",
-      "body": "Aportas calma, humor y una perspectiva nueva.",
-      "tone": "blue",
-      "visual": {
-        "type": "ranking",
-        "items": [
-          "Escucha activa",
-          "Réplica oportuna",
-          "Risa contagiosa"
-        ]
-      }
-    },
-    {
-      "eyebrow": "ESTADÍSTICA CASERA",
-      "big": "1/6",
-      "headline": "Probabilidad de escapar del grupo",
-      "body": "La familia te ha fichado para todas las temporadas.",
-      "tone": "lime",
-      "visual": {
-        "type": "meter",
-        "value": 17,
-        "label": "Probabilidad de salida del chat"
-      }
-    },
-    {
-      "eyebrow": "PLOT TWIST DEL AÑO",
-      "big": "SORPRESA",
-      "headline": "Ya conoces demasiado",
-      "body": "Una vez que escuchas la historia del mando, no hay vuelta atrás.",
-      "tone": "pink",
-      "visual": {
-        "type": "bars",
-        "items": [
-          {
-            "label": "Curiosidad",
-            "value": 91
-          },
-          {
-            "label": "Paciencia",
-            "value": 96
-          },
-          {
-            "label": "Preguntas nuevas",
-            "value": 82
-          }
-        ]
-      }
-    },
-    {
-      "eyebrow": "PREMIO DEL AÑO",
-      "big": "HONORÍFICA",
-      "headline": "Miembro del equipo por mérito",
-      "body": "La tarjeta de acceso ya no hace falta: conoces el camino.",
-      "tone": "orange",
-      "visual": {
-        "type": "ring",
-        "value": 100,
-        "label": "Pertenencia al equipo"
-      }
-    },
-    {
-      "eyebrow": "TU RESUMEN 2026",
-      "big": "DE INVITADA",
-      "headline": "A leyenda de la familia",
-      "body": "Y el próximo año trae nuevos capítulos y más bromas internas.",
-      "tone": "blue",
-      "visual": {
-        "type": "ranking",
-        "items": [
-          "Bienvenida oficial",
-          "Lore desbloqueado",
-          "Parte de la familia"
-        ]
-      }
-    }
+  name: "Ana Karla",
+  intro: "Llegaste de visita. Ya no hay forma legal de salir.",
+  slides: [
+    { eyebrow: "INTEGRACIÓN FAMILIAR", big: "100%", headline: "Contrato indefinido, sin leer la letra pequeña", body: "Venías a una comida. Ahora opinas sobre quién friega.", tone: "lime",
+      visual: { type: "meter", value: 100, label: "Posibilidad de devolución: agotada" } },
+    { eyebrow: "TU HABILIDAD MÁS FUERTE", big: "SONREÍR", headline: "Y asentir sin saber de quién se habla", body: "«Claro, claro, lo de Manolo». No conoces a Manolo. Nadie te ha explicado quién es Manolo.", tone: "pink",
+      quiz: { question: "Te preguntan de qué lado estás en la discusión. ¿Qué haces?", options: ["Dar tu opinión sincera", "Ir un momento al baño", "Decir «los dos tenéis razón»"], answer: 2, comeback: "Diplomacia de manual. La ONU ha pedido tu currículum." } },
+    { eyebrow: "CURSO INTENSIVO", big: "TOP 3", headline: "Asignaturas que has aprobado a la fuerza", body: "Sin apuntes, sin vacaciones y con examen sorpresa en cada sobremesa.", tone: "orange",
+      visual: { type: "ranking", items: ["Historias repetidas I", "Quién está peleado con quién", "Apodos prohibidos (avanzado)"] } },
+    { eyebrow: "PACIENCIA", big: "7", headline: "Veces que oíste la misma anécdota", body: "Y en las siete pusiste cara de primera vez. Hay actrices con premios que actúan peor.", tone: "blue",
+      visual: { type: "bars", items: [ { label: "Cara de interés", value: 100 }, { label: "Interés real", value: 14 }, { label: "Ganas de postre", value: 96 } ] } },
+    { eyebrow: "PLOT TWIST DEL AÑO", big: "EL MANDO", headline: "Ya conoces la historia. Sabes demasiado.", body: "Ese era el último nivel de seguridad. A partir de aquí solo se sale con protección de testigos.", tone: "lime",
+      reveal: { button: "Intentar abandonar la familia", text: "Solicitud denegada. Loli ya te ha guardado un táper." } },
+    { eyebrow: "BANDEJA DE ENTRADA", big: "99+", headline: "Te han metido en el grupo", body: "Lo silenciaste a los tres minutos. Te entendemos. No te perdonamos.", tone: "pink",
+      notifications: [ { app: "Familia", text: "Ana Karla ha sido añadida" }, { app: "Familia", text: "14 audios de 3 minutos" }, { app: "Familia", text: "¿Vienes el domingo? (no es una pregunta)" } ] },
+    { eyebrow: "PREMIO DEL AÑO", big: "FICHAJE", headline: "El mejor del mercado de invierno", body: "Cláusula de rescisión: cien millones o una empanada entera.", tone: "orange", stamp: "Fichaje cerrado",
+      visual: { type: "ring", value: 100, label: "Pertenencia al equipo" } },
+    { eyebrow: "TU RESUMEN 2026", big: "ATRAPADA", headline: "De invitada a parte del lore", body: "Aún estás a tiempo de correr. Es broma. Ya no.", tone: "blue",
+      visual: { type: "ranking", items: ["Bienvenida oficial", "Lore desbloqueado", "Sin vuelta atrás"] } },
   ],
-  "closing": "Gracias por sumarte con tanta naturalidad. La familia ya no imagina el grupo sin ti.",
-  "finalMedia": {
-    "type": "photo",
-    "src": "",
-    "poster": ""
-  }
+  closing: "Gracias por entrar en este circo y quedarte. Lo del grupo silenciado lo hablamos en 2027.",
 };

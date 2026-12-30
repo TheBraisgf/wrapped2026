@@ -1,139 +1,23 @@
 window.WRAPPED_PERSON = {
-  "name": "Loli",
-  "subtitle": "La jefa de operaciones",
-  "intro": "Tu año fue una coreografía de recados, planes y soluciones que aparecieron justo a tiempo.",
-  "slides": [
-    {
-      "eyebrow": "EL DATO DEL AÑO",
-      "big": "∞",
-      "headline": "Cosas que resolviste a la vez",
-      "body": "La unidad de medida oficial sigue siendo «ahora voy».",
-      "tone": "lime",
-      "visual": {
-        "type": "meter",
-        "value": 100,
-        "label": "Multitarea en hora punta"
-      }
-    },
-    {
-      "eyebrow": "CENTRO DE OPERACIONES",
-      "big": "TOP 3",
-      "headline": "Lo que mantuviste en marcha",
-      "body": "Agenda, casa y familia: tres pestañas abiertas todo el año.",
-      "tone": "pink",
-      "visual": {
-        "type": "bars",
-        "items": [
-          {
-            "label": "Organización",
-            "value": 96
-          },
-          {
-            "label": "Cuidados",
-            "value": 100
-          },
-          {
-            "label": "Recordatorios",
-            "value": 91
-          }
-        ]
-      }
-    },
-    {
-      "eyebrow": "FRASE MÁS REPRODUCIDA",
-      "big": "«¡A VER!»",
-      "headline": "Dos palabras. Atención inmediata.",
-      "body": "El aviso oficial que pone en marcha a todo el equipo.",
-      "tone": "orange",
-      "visual": {
-        "type": "ring",
-        "value": 97,
-        "label": "Efectividad del aviso familiar"
-      }
-    },
-    {
-      "eyebrow": "TU PODER ESPECIAL",
-      "big": "ANTICIPAR",
-      "headline": "Ya lo tenías previsto",
-      "body": "Cuando el resto descubre el problema, tú ya sabes dónde está la solución.",
-      "tone": "blue",
-      "visual": {
-        "type": "ranking",
-        "items": [
-          "Plan A listo",
-          "Plan B localizado",
-          "Merienda de emergencia"
-        ]
-      }
-    },
-    {
-      "eyebrow": "ESTADÍSTICA CASERA",
-      "big": "7",
-      "headline": "Tareas simultáneas (mínimo)",
-      "body": "Y aun así alguien pregunta dónde están las llaves.",
-      "tone": "lime",
-      "visual": {
-        "type": "bars",
-        "items": [
-          {
-            "label": "Organizar",
-            "value": 9
-          },
-          {
-            "label": "Resolver",
-            "value": 8
-          },
-          {
-            "label": "Descansar",
-            "value": 2
-          }
-        ]
-      }
-    },
-    {
-      "eyebrow": "RÉCORD PERSONAL",
-      "big": "EN TIEMPO",
-      "headline": "Respuesta antes de terminar la pregunta",
-      "body": "Eficiencia familiar medida en miradas y suspiros.",
-      "tone": "pink",
-      "visual": {
-        "type": "meter",
-        "value": 93,
-        "label": "Predicción de lo que hace falta"
-      }
-    },
-    {
-      "eyebrow": "PREMIO DEL AÑO",
-      "big": "MVP",
-      "headline": "Columna vertebral del equipo",
-      "body": "Sin ti, el chat tendría 43 mensajes preguntando qué hacemos.",
-      "tone": "orange",
-      "visual": {
-        "type": "ring",
-        "value": 100,
-        "label": "Importancia en la logística familiar"
-      }
-    },
-    {
-      "eyebrow": "TU RESUMEN 2026",
-      "big": "IMPRESCINDIBLE",
-      "headline": "Donde tú estás, todo funciona",
-      "body": "Un año cuidando los detalles que hacen que todos estén bien.",
-      "tone": "blue",
-      "visual": {
-        "type": "ranking",
-        "items": [
-          "La que se acuerda",
-          "La que lo resuelve",
-          "La que nos reúne"
-        ]
-      }
-    }
+  name: "Loli",
+  intro: "Este año has hecho de todo. Menos sentarte.",
+  slides: [
+    { eyebrow: "EL DATO DEL AÑO", big: "0", headline: "Veces que te sentaste hasta el final", body: "Te sientas, respiras, y justo te acuerdas de una lavadora. El sofá ya no te reconoce.", tone: "lime",
+      visual: { type: "meter", value: 2, label: "Tiempo récord sentada" } },
+    { eyebrow: "CENTRO DE OPERACIONES", big: "«AHORA VOY»", headline: "La mentira más trabajadora de la casa", body: "No es que no vayas. Es que por el camino resuelves otras once cosas que nadie había pedido.", tone: "pink",
+      visual: { type: "bars", items: [ { label: "Lo que ibas a hacer", value: 1 }, { label: "Lo que hiciste de paso", value: 11 }, { label: "Lo que agradecimos", value: 2 } ] } },
+    { eyebrow: "FRASE MÁS REPRODUCIDA", big: "«¡A VER!»", headline: "Dos palabras. Silencio nuclear.", body: "Se para la tele, se esconden los móviles y alguien confiesa algo que ni habías preguntado.", tone: "orange",
+      visual: { type: "ring", value: 97, label: "Gente que se pone en pie al oírlo" } },
+    { eyebrow: "EXPEDIENTE ABIERTO", big: "LAS LLAVES", headline: "El gran misterio de esta familia", body: "Nadie sabe dónde están. Tú sí. Siempre. Empieza a ser sospechoso.", tone: "blue",
+      quiz: { question: "¿Dónde estaban las llaves?", options: ["Donde siempre", "En el pantalón de quien preguntaba", "Alexa las tiene secuestradas"], answer: 1, comeback: "Y encima te miraron como si las hubieras metido ahí tú." } },
+    { eyebrow: "BANDEJA DE ENTRADA", big: "99+", headline: "La atención al cliente no cierra", body: "Festivos incluidos. Sin sueldo, sin turnos y sin música de espera.", tone: "lime",
+      notifications: [ { app: "Familia", text: "¿Qué hay de comer?" }, { app: "Familia", text: "¿Has visto mi cargador?" }, { app: "Familia", text: "Estoy abajo, ¿me abres? (tengo llaves)" } ] },
+    { eyebrow: "TECNOLOGÍA PUNTA", big: "PLAN B", headline: "Y plan C, D y un táper", body: "Sales diez minutos y llevas comida para sobrevivir a un invierno. Nunca se sabe. Tú sí sabes.", tone: "pink",
+      visual: { type: "ranking", items: ["Táper de emergencia", "Chaqueta «por si refresca»", "Bolsa dentro de la bolsa"] } },
+    { eyebrow: "PREMIO DEL AÑO", big: "MVP", headline: "Sin ti esto se hunde en 40 minutos", body: "Está comprobado. Lo intentamos una tarde y cenamos cereales.", tone: "orange", stamp: "Sin relevo" ,
+      reveal: { button: "Ver lo que te vamos a regalar", text: "Un día libre. Caducó antes de entregártelo porque te pusiste a organizarlo." } },
+    { eyebrow: "TU RESUMEN 2026", big: "IMPRESCINDIBLE", headline: "Y, para colmo, lo sabes", body: "En 2027 prometemos encontrar las cosas sin preguntarte. Prometemos. Tú no te lo creas.", tone: "blue",
+      visual: { type: "ranking", items: ["La que se acuerda", "La que lo resuelve", "La que nos aguanta"] } },
   ],
-  "closing": "Gracias por cuidar de todos y conseguir que hasta los días caóticos salgan adelante.",
-  "finalMedia": {
-    "type": "photo",
-    "src": "",
-    "poster": ""
-  }
+  closing: "Gracias por sostenernos a todos. En 2027 te toca sentarte. Es una orden.",
 };

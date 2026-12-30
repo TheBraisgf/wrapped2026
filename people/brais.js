@@ -1,136 +1,23 @@
 window.WRAPPED_PERSON = {
   name: "Brais",
-  subtitle: "El productor ejecutivo del desastre",
-  intro: "El 2026 has avanzado mucho, Brais.",
+  intro: "En 2026 has avanzado mucho, Brais. Casi siempre hacia otra idea.",
   slides: [
-    {
-      eyebrow: "IDEAS REGISTRADAS",
-      big: "847",
-      headline: "Ideas nuevas este año",
-      body: "Todas convive en una lista llamada «ya si eso mañana».",
-      tone: "lime",
-      visual: {
-        type: "meter",
-        value: 1,
-        label: "Ideas que lograron salir adelante",
-      },
-    },
-    {
-      eyebrow: "Tertuliano profesional",
-      big: "Mira que ladras",
-      headline: "La inteligencia te persigue, pero eres mucho mas rapido",
-      body: "Terminar cosas es una expansión premium que todavía no has comprado.",
-      tone: "pink",
-      visual: {
-        type: "bars",
-        items: [
-          {
-            label: "VIVA ESPAÑA",
-            value: 365,
-          },
-          {
-            label: "PEDRO SANCHEZ",
-            value: 365,
-          },
-          {
-            label: "HIJO DE PUTA",
-            value: 99999,
-          },
-        ],
-      },
-    },
-    {
-      eyebrow: "JEFE FINAL DEL AÑO",
-      big: "LA PEREZA",
-      headline: "El duelo se pospone hasta mañana",
-      body: "Una batalla épica con calendario flexible.",
-      tone: "orange",
-      visual: {
-        type: "ring",
-        value: 73,
-        label: "Probabilidad de decir «mañana lo hago»",
-      },
-    },
-    {
-      eyebrow: "HERRAMIENTAS MÁS USADAS",
-      big: "TOP 3",
-      headline: "Tu kit de productor ejecutivo",
-      body: "Notas, pestañas y una carpeta con nombre definitivo v3.",
-      tone: "blue",
-      visual: {
-        type: "ranking",
-        items: ["Lista de ideas", "Pestañas abiertas", "Carpeta «final»"],
-      },
-    },
-    {
-      eyebrow: "ESTADÍSTICA DE PANTALLA",
-      big: "27",
-      headline: "Pestañas abiertas (en espíritu)",
-      body: "Cerrar una pestaña podría hacer desaparecer una idea.",
-      tone: "lime",
-      visual: {
-        type: "bars",
-        items: [
-          {
-            label: "Investigar",
-            value: 91,
-          },
-          {
-            label: "Empezar",
-            value: 88,
-          },
-          {
-            label: "Cerrar pestañas",
-            value: 21,
-          },
-        ],
-      },
-    },
-    {
-      eyebrow: "TU SUPERPODER",
-      big: "HACERLO",
-      headline: "Convertir una idea en algo real",
-      body: "A veces el caos inicial sí termina convertido en proyecto.",
-      tone: "pink",
-      visual: {
-        type: "meter",
-        value: 84,
-        label: "Energía de lanzamiento",
-      },
-    },
-    {
-      eyebrow: "LOGRO DESBLOQUEADO",
-      big: "CREADOR",
-      headline: "Director de esta operación",
-      body: "Convertiste una tarjeta NFC en un rebobinado de fin de año. Muy tú.",
-      tone: "orange",
-      visual: {
-        type: "ring",
-        value: 100,
-        label: "Nivel de meta-producción",
-      },
-    },
-    {
-      eyebrow: "TU RESUMEN 2026",
-      big: "EN PROGRESO",
-      headline: "La mejor idea fue hacer memoria",
-      body: "Algunas cosas terminan; otras se convierten en el próximo rebobinado.",
-      tone: "blue",
-      visual: {
-        type: "ranking",
-        items: [
-          "Una idea más",
-          "Un proyecto menos pendiente",
-          "Un año para recordar",
-        ],
-      },
-    },
+    { eyebrow: "IDEAS REGISTRADAS", big: "847", headline: "Ideas nuevas este año", body: "Todas conviven en una lista llamada «ya si eso mañana».", tone: "lime",
+      visual: { type: "meter", value: 1, label: "Ideas que lograron salir adelante" } },
+    { eyebrow: "TERTULIANO PROFESIONAL", big: "Mira que ladras", headline: "La inteligencia te persigue, pero eres mucho más rápido", body: "Terminar cosas es una expansión premium que todavía no has comprado.", tone: "pink",
+      visual: { type: "bars", items: [ { label: "VIVA ESPAÑA", value: 365 }, { label: "PEDRO SÁNCHEZ", value: 365 }, { label: "HIJO DE PUTA", value: 99999 } ] } },
+    { eyebrow: "JEFE FINAL DEL AÑO", big: "LA PEREZA", headline: "El duelo se pospone hasta mañana", body: "Lleváis así desde 2019. La pereza va ganando sin presentarse.", tone: "orange",
+      quiz: { question: "¿Cuándo vas a acabar ese proyecto?", options: ["Este finde", "Cuando salga una herramienta nueva y lo empiece otra vez", "Ya está acabado"], answer: 1, comeback: "La versión 7 va a ser la buena. Como las seis anteriores." } },
+    { eyebrow: "ESTADÍSTICA DE PANTALLA", big: "127", headline: "Pestañas abiertas ahora mismo", body: "No cierras ninguna por si dentro está la idea que te hará millonario. Spoiler: es una receta.", tone: "blue",
+      visual: { type: "bars", items: [ { label: "Abrir", value: 127 }, { label: "Leer", value: 9 }, { label: "Cerrar", value: 0 } ] } },
+    { eyebrow: "ARCHIVOS RECUPERADOS", big: "FINAL_v7", headline: "Definitivo. El de verdad. Ahora sí (2)", body: "Tu sistema de versiones es poner «final» hasta que la palabra pierde el sentido.", tone: "lime",
+      visual: { type: "ranking", items: ["final", "final_bueno", "final_bueno_AHORASÍ"] } },
+    { eyebrow: "ÚLTIMA HORA", big: "AYER", headline: "Cuándo empezaste este regalo", body: "Meses de ideas y lo montas con las uvas en la mano. Coherencia ante todo.", tone: "pink",
+      notifications: [ { app: "Calendario", text: "Faltan 24 horas para Nochevieja" }, { app: "Brais", text: "Voy a rediseñarlo entero" }, { app: "Noa", text: "No." } ] },
+    { eyebrow: "LOGRO DESBLOQUEADO", big: "MILAGRO", headline: "Has terminado algo", body: "Estás viendo la prueba. Haced capturas, puede que no se repita.", tone: "orange", stamp: "Terminado (?)",
+      reveal: { button: "Cuánto cuesta esta obra maestra", text: "Es gratis. Se aceptan 100 € por Bizum, como dice la IA del final." } },
+    { eyebrow: "TU RESUMEN 2026", big: "EN PROGRESO", headline: "La mejor idea fue hacer memoria", body: "Las otras 846 te esperan en la lista. Sentadas.", tone: "blue",
+      visual: { type: "ranking", items: ["Una idea más", "Un proyecto menos pendiente", "Un año para recordar"] } },
   ],
-  closing:
-    "Gracias por montar los planes, las historias y hasta este rebobinado. El siguiente proyecto puede esperar cinco minutos.",
-  finalMedia: {
-    type: "photo",
-    src: "",
-    poster: "",
-  },
+  closing: "Gracias por montar los planes, las historias y hasta esto. El siguiente proyecto puede esperar cinco minutos.",
 };

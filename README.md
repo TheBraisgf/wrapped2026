@@ -13,7 +13,7 @@ Abre `index.html` o sirve la carpeta con cualquier servidor estático. Para abri
 - `noa`
 - `brais`
 
-En móvil, desliza a izquierda o derecha para avanzar o retroceder. En escritorio, usa las flechas del teclado. El audio se intenta reproducir al entrar en una historia; si el navegador bloquea el autoplay, activa la canción con el botón de música.
+En móvil, desliza o toca para avanzar; el borde izquierdo retrocede. En escritorio, haz clic o usa las flechas del teclado. El audio se intenta reproducir al entrar en una historia; si el navegador bloquea el autoplay, activa la canción con el botón de música.
 
 ## Imágenes de las historias
 
@@ -23,9 +23,9 @@ Guarda las imágenes en `assets/slides/` con esta convención:
 | --- | --- |
 | `00` | Avatar personal (`.png` o `.webp`; se recorta como círculo) |
 | `01`–`08` | Diapositivas de la historia, en orden |
-Por ejemplo, la historia de Noa puede usar `assets/slides/noa-00.png` para su avatar y `noa-01.webp` … `noa-08.webp` para las diapositivas. Los avatares admiten PNG o WebP; las diapositivas usan WebP apaisado 16:9. Los identificadores son los mismos que aparecen en `people/index.js`. Si falta el avatar, se muestran las iniciales.
+Por ejemplo, la historia de Noa puede usar `assets/slides/noa-00.png` para su avatar y `noa-01.webp` … `noa-08.webp` para las diapositivas. Los avatares admiten PNG o WebP; las diapositivas usan WebP, PNG o JPG apaisado 16:9 (ver `PROMPTS-IMAGENES.md`). Los identificadores son los mismos que aparecen en `people/index.js`. Si falta el avatar, se muestran las iniciales.
 
-La portada usa la imagen como retrato circular. Las ocho diapositivas muestran una imagen apaisada. El cierre es común para todos y usa `assets/final/nochevieja.svg`.
+La portada usa la imagen como retrato circular. Las ocho diapositivas muestran una imagen apaisada. El cierre muestra una postal con el mensaje `closing` de cada persona.
 
 ## Música aleatoria y recuerdo final
 
@@ -41,9 +41,9 @@ Guarda las canciones meme en `assets/audio/` y añade sus rutas relativas a `ass
 }
 ```
 
-El reproductor mezcla la lista al azar, reproduce cada pista una vez antes de volver a mezclar y evita repetir la última al empezar la nueva vuelta. Añade un fundido de entrada y salida breve, adaptado a la duración de cada audio. `auron-navidad.mp3` se reserva para el cierre y no participa en la mezcla. Si la lista está vacía o no se puede leer, usa `assets/audio/rebobinado-2026.mp3` como pista de reserva. El botón permite pausar o reanudar; al acabar una canción, empieza otra automáticamente.
+El reproductor mezcla la lista al azar, reproduce cada pista una vez antes de volver a mezclar y evita repetir la última al empezar la nueva vuelta. Añade un fundido de entrada y salida breve, adaptado a la duración de cada audio. `auron-navidad.mp3` se reserva para el cierre y no participa en la mezcla. Si la lista está vacía o no se puede leer, usa `assets/audio/cumbia-navidad.mp3` como pista de reserva. El botón permite pausar o reanudar; al acabar una canción, empieza otra automáticamente.
 
-En el cierre, cada persona puede escribir un deseo de Año Nuevo. El destino animado se elige al azar (papelera, trituradora, fuego o estrellas). Es una broma local: el texto no se guarda ni se transmite.
+En el cierre, cada persona puede escribir un deseo de Año Nuevo. El destino animado se elige al azar (papelera, hipopótamo, Hacienda, abducción y más). Es una broma local: el texto no se guarda ni se transmite.
 
 ## Contenido
 
