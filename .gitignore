@@ -1,0 +1,3 @@
+# Originales pesados de las diapositivas: se publica la copia .webp (tools/optimizar-imagenes.py)
+assets/images/*/0[1-9].png
+__pycache__/

@@ -17,13 +17,13 @@ En móvil, desliza o toca para avanzar; el borde izquierdo retrocede. En escrito
 
 ## Imágenes de las historias
 
-Guarda las imágenes en `assets/slides/` con esta convención:
+Guarda las imágenes en `assets/images/<identificador>/` (una carpeta por persona) con esta convención:
 
 | Número | Pantalla |
 | --- | --- |
 | `00` | Avatar personal (`.png` o `.webp`; se recorta como círculo) |
 | `01`–`08` | Diapositivas de la historia, en orden |
-Por ejemplo, la historia de Noa puede usar `assets/slides/noa-00.png` para su avatar y `noa-01.webp` … `noa-08.webp` para las diapositivas. Los avatares admiten PNG o WebP; las diapositivas usan WebP, PNG o JPG apaisado 16:9 (ver `PROMPTS-IMAGENES.md`). Los identificadores son los mismos que aparecen en `people/index.js`. Si falta el avatar, se muestran las iniciales.
+Por ejemplo, la historia de Noa puede usar `assets/images/noa/00.png` para su avatar y `01.webp` … `08.webp` en la misma carpeta para las diapositivas. Los avatares admiten PNG o WebP; las diapositivas usan WebP, PNG o JPG apaisado 16:9 (ver `PROMPTS-IMAGENES.md`). Los identificadores son los mismos que aparecen en `people/index.js`. Si falta el avatar, se muestran las iniciales.
 
 La portada usa la imagen como retrato circular. Las ocho diapositivas muestran una imagen apaisada. El cierre muestra una postal con el mensaje `closing` de cada persona.
 
@@ -41,7 +41,7 @@ Guarda las canciones meme en `assets/audio/` y añade sus rutas relativas a `ass
 }
 ```
 
-El reproductor mezcla la lista al azar, reproduce cada pista una vez antes de volver a mezclar y evita repetir la última al empezar la nueva vuelta. Añade un fundido de entrada y salida breve, adaptado a la duración de cada audio. `auron-navidad.mp3` se reserva para el cierre y no participa en la mezcla. Si la lista está vacía o no se puede leer, usa `assets/audio/cumbia-navidad.mp3` como pista de reserva. El botón permite pausar o reanudar; al acabar una canción, empieza otra automáticamente.
+El reproductor mezcla la lista al azar, reproduce cada pista una vez antes de volver a mezclar y evita repetir la última al empezar la nueva vuelta. Añade un fundido de entrada y salida breve, adaptado a la duración de cada audio. Cada historia termina con su villancico, `assets/audio/roast-<identificador>.mp3` (se generan con `tools/canciones.py`). Si la lista está vacía o no se puede leer, usa `assets/audio/cumbia-navidad.mp3` como pista de reserva. El botón permite pausar o reanudar; al acabar una canción, empieza otra automáticamente.
 
 En el cierre, cada persona puede escribir un deseo de Año Nuevo. El destino animado se elige al azar (papelera, hipopótamo, Hacienda, abducción y más). Es una broma local: el texto no se guarda ni se transmite.
 
@@ -52,3 +52,7 @@ Edita los datos de cada historia en `people/<identificador>.js`. Las cifras y ra
 ## Publicar en Cloudflare Pages
 
 Conecta el repositorio en Workers & Pages → Create → Pages → Connect to Git. Elige preset `None`, deja vacío el comando de build y usa `.` como directorio de salida.
+
+## Imágenes ligeras para el móvil
+
+Tras añadir imágenes en `assets/images/<persona>/`, ejecuta `python tools/optimizar-imagenes.py`: crea una copia `.webp` de cada una sin tocar el original.

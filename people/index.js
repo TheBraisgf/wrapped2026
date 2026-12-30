@@ -9,7 +9,7 @@ window.FAMILY_PEOPLE = [
   },
   {
     "slug": "breogan",
-    "name": "Breogán"
+    "name": "Breo"
   },
   {
     "slug": "ana-karla",
