@@ -1,0 +1,8 @@
+# Lo que Cloudflare no debe publicar como parte de la web
+.git
+.gitignore
+.claude
+.wrangler
+node_modules
+tools
+*.md
