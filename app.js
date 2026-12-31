@@ -376,18 +376,18 @@ function renderSlide() {
     return;
   }
   deck.className = "deck tone-dark closing";
-  content.innerHTML = `<h1 class="wish-title">Pide un deseo</h1><p class="wish-intro">Para que nos riamos.</p><form class="wish-form" id="wish-form"><label for="wish-input">Tu promesa para 2027</label><div class="wish-entry"><input id="wish-input" name="wish" maxlength="120" autocomplete="off" placeholder="Ir al gimnasio" required><button class="wish-send" type="submit">Lanzar <span aria-hidden="true">↗</span></button></div></form><p class="wish-privacy">No se guarda. Tampoco se cumple.</p><div class="wish-result" id="wish-result" aria-live="polite"></div><button type="button" class="party-button" id="shake-party">🎉 Agita el móvil (o toca aquí)</button><div class="eyebrow postcard-eyebrow">Tu postal de Año Nuevo · 2027</div><button class="postcard-preview" id="postcard-open" type="button" aria-label="Ver postal en grande" disabled><canvas id="postcard-canvas" width="1080" height="1350"></canvas></button><p class="sr-only">${esc(person.closing || "")}</p><div class="postcard-actions"><button class="postcard-download" id="postcard-share" type="button" hidden>Compartir postal ↗</button><button class="postcard-download is-secondary" id="postcard-download" type="button" disabled>Descargar ↓</button></div><dialog class="postcard-dialog" id="postcard-dialog" aria-label="Postal de Año Nuevo"><button class="postcard-close" id="postcard-close" type="button" aria-label="Cerrar">×</button><img id="postcard-large" alt="Postal de Año Nuevo 2027"><a class="postcard-download" id="postcard-download-large" download>Descargar postal PNG ↓</a></dialog><div class="end-links"><button type="button" id="replay">Volver a verlo ↻</button><a href="./">Ver a otra persona →</a></div>`;
+  content.innerHTML = `${person.soloCelebrar ? "" : `<h1 class="wish-title">Pide un deseo</h1><p class="wish-intro">Para que nos riamos.</p><form class="wish-form" id="wish-form"><label for="wish-input">Tu promesa para 2027</label><div class="wish-entry"><input id="wish-input" name="wish" maxlength="120" autocomplete="off" placeholder="Ir al gimnasio" required><button class="wish-send" type="submit">Lanzar <span aria-hidden="true">↗</span></button></div></form><p class="wish-privacy">No se guarda. Tampoco se cumple.</p><div class="wish-result" id="wish-result" aria-live="polite"></div><button type="button" class="party-button" id="shake-party">🎉 Agita el móvil (o toca aquí)</button>`}<div class="eyebrow postcard-eyebrow">Tu postal de Año Nuevo · 2027</div><button class="postcard-preview" id="postcard-open" type="button" aria-label="Ver postal en grande" disabled><canvas id="postcard-canvas" width="1080" height="1350"></canvas></button><p class="sr-only">${esc(person.closing || "")}</p><div class="postcard-actions"><button class="postcard-download" id="postcard-share" type="button" hidden>Compartir postal ↗</button><button class="postcard-download is-secondary" id="postcard-download" type="button" disabled>Descargar ↓</button></div><dialog class="postcard-dialog" id="postcard-dialog" aria-label="Postal de Año Nuevo"><button class="postcard-close" id="postcard-close" type="button" aria-label="Cerrar">×</button><img id="postcard-large" alt="Postal de Año Nuevo 2027"><a class="postcard-download" id="postcard-download-large" download>Descargar postal PNG ↓</a></dialog><div class="end-links"><button type="button" id="replay">Volver a verlo ↻</button><a href="./">Ver a otra persona →</a></div>`;
   markSeen(personEntry.slug);
   document.getElementById("replay").addEventListener("click", () => advance());
   celebrate("bells");
   stageClosing(content);
   fitBigText();
   wirePostcard();
-  wireWishForm();
+  if (!person.soloCelebrar) wireWishForm();
   wireShake();
   playEndingSong();
   next.innerHTML = `Volver a verlo <span aria-hidden="true">↻</span>`;
-  hint.textContent = "UN ÚLTIMO DESEO";
+  hint.textContent = person.soloCelebrar ? "FELIZ 2027" : "UN ÚLTIMO DESEO";
 }
 
 function wirePostcard() {
@@ -741,7 +741,7 @@ if (!personEntry) {
   renderLanding();
 } else {
   const script = document.createElement("script");
-  script.src = `people/${encodeURIComponent(personEntry.slug)}.js?v=roast-20`;
+  script.src = `people/${encodeURIComponent(personEntry.slug)}.js?v=roast-22`;
   script.onload = startPersonPage;
   script.onerror = renderLanding;
   document.head.appendChild(script);

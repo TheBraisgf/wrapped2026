@@ -1,12 +1,14 @@
 window.WRAPPED_PERSON = {
   name: "Ana Karla",
-  intro: "Española de estreno y mexicana a todo volumen.",
+  intro:
+    "DNI nuevo, máster en marcha y una familia que te adora. Este año se celebra.",
+  soloCelebrar: true,
   slides: [
     {
       eyebrow: "PAPELES EN REGLA",
       big: "ESPAÑOLA",
-      headline: "Este año te nacionalizaste",
-      body: "Y tu frase favorita ya tiene respaldo legal: «Abajo duermo yo, porque arriba España».",
+      headline: "Española y mexicana, al cien por cien",
+      body: "Ya es oficial. Ganamos una española sin perder ni un gramo de mexicana: «Abajo duermo yo, porque arriba España».",
       tone: "pink",
       visual: {
         type: "bars",
@@ -19,59 +21,62 @@ window.WRAPPED_PERSON = {
     {
       eyebrow: "BANDA SONORA DEL AÑO",
       big: "¡AY BREOOO!",
-      headline: "Tres oes como mínimo",
-      body: "Sirve para todo: susto, bronca, cariño o que Breo ha vuelto a hacer algo muy de Breo.",
+      headline: "El grito que da vida a la casa",
+      body: "Tres oes como mínimo. Sin él las reuniones serían muchísimo más aburridas, así que que no falte nunca.",
       tone: "orange",
-      visual: { type: "meter", value: 100, label: "Probabilidad de oírlo hoy" },
-    },
-    {
-      eyebrow: "ASUNTOS PENDIENTES",
-      big: "AÑO 1521",
-      headline: "Brais sigue con lo de Hernán Cortés",
-      body: "Cinco siglos después, hay quien todavía saca el tema en la sobremesa.",
-      tone: "blue",
-      quiz: {
-        question: "¿Qué hacemos con el oro?",
-        options: ["Hacerse el loco", "Devolverlo", "Guardarlo en el Cayenne"],
-        answer: 1,
-        comeback:
-          "Brais ha abierto una investigación. No tiene prisa por cerrarla.",
+      visual: {
+        type: "meter",
+        value: 100,
+        label: "Alegría que pones en la mesa",
       },
     },
     {
-      eyebrow: "DUELO DE MASCOTAS",
+      eyebrow: "TRATADO DE PAZ",
+      big: "AÑO 1521",
+      headline: "Brais firma la paz con Hernán Cortés",
+      body: "Cinco siglos de debate en la sobremesa, y por fin una conclusión en la que todos estamos de acuerdo.",
+      tone: "blue",
+      quiz: {
+        question: "¿Cuál es el mayor tesoro que ha llegado de México?",
+        options: ["El oro", "El chocolate", "Ana Karla"],
+        answer: 2,
+        comeback: "Correcto. Y este no se devuelve.",
+      },
+    },
+    {
+      eyebrow: "ORGULLO DE MAMÁ",
       big: "CHAVELA",
-      headline: "Una yorkshire toy en modo peluche",
-      body: "Callada, tranquila y toda una señorita. O sea, todo lo contrario que Bytewing.",
+      headline: "La señorita de la familia",
+      body: "Dulce, tranquila y toda una dama. El ejemplo perfecto que Bytewing se niega a seguir.",
       tone: "lime",
       visual: {
         type: "bars",
         items: [
+          { label: "Dulzura de Chavela", value: 100 },
           { label: "Ruido de Bytewing", value: 98 },
-          { label: "Ruido de Chavela", value: 3 },
         ],
       },
     },
     {
       eyebrow: "VIDA LABORAL",
       big: "INDITEX",
-      headline: "Llevas equipos y ahora, además, un máster",
-      body: "IA y desarrollo, por si las moscas. Las moscas ya pueden ir pidiendo cita contigo.",
+      headline: "Liderando y, además, con un máster",
+      body: "Equipo, IA y desarrollo a la vez. Estamos muy orgullosos, aunque no entendamos ni la mitad.",
       tone: "pink",
       visual: {
         type: "ranking",
         items: [
           "Liderar el equipo",
-          "Entregar la práctica del máster",
-          "Dormir, si eso",
+          "Sacar el máster",
+          "Descansar, que te lo has ganado",
         ],
       },
     },
     {
       eyebrow: "ALMA DE ARTISTA",
       big: "FRIDA",
-      headline: "Pintura, caballos y Frida Kahlo",
-      body: "Solo falta un autorretrato a caballo, con Chavela en brazos. Ahí queda el encargo.",
+      headline: "Pintora, amazona y fan de Frida",
+      body: "Lo tuyo es talento. Ya solo falta el cuadro de Chavela a caballo presidiendo el salón.",
       tone: "orange",
       visual: {
         type: "ranking",
@@ -79,25 +84,25 @@ window.WRAPPED_PERSON = {
       },
     },
     {
-      eyebrow: "Y ADEMÁS, CUMPLEAÑOS",
-      big: "40",
-      headline: "Muy bien cumplidos",
-      body: "Con pintura, caballos, México y un máster entre manos. Si esto son los 40, que sigan las velas.",
+      eyebrow: "LO MEJOR DE TODO",
+      big: "FAMILIA",
+      headline: "Aquí tienes otra, y es toda tuya",
+      body: "Suegros, cuñados, sobrinos peludos y un sitio fijo en la mesa. Nos ha tocado la lotería contigo.",
       tone: "lime",
+      reveal: {
+        button: "Un mensaje de todos",
+        text: "Te queremos muchísimo. En los días buenos y en los regulares, aquí tienes a tu gente.",
+      },
     },
     {
       eyebrow: "TU RESUMEN 2026",
       big: "¡VIVA MÉXICO!",
       headline: "¡Cabrones!",
-      body: "Con DNI español, «Ay Breooo» de serie y el corazón donde siempre.",
+      body: "Con DNI español, corazón mexicano y familia a los dos lados del charco. Brindamos por ti.",
       tone: "blue",
-      visual: {
-        type: "meter",
-        value: 100,
-        label: "Mexicanidad tras la nacionalización",
-      },
+      visual: { type: "meter", value: 100, label: "Lo que te queremos" },
     },
   ],
   closing:
-    "Feliz 2027, cuñada. España te adopta, México no te suelta y el oro ya lo vamos hablando.",
+    "Feliz 2027, cuñada. Qué suerte que la vida te trajera a esta familia. Aquí estás en casa.",
 };

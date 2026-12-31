@@ -124,6 +124,6 @@ window.WRAPPED_PERSON = {
     },
   ],
   closing:
-    "Que 2027 te traiga tiempo, serrín y vuelos bonitos. Te queremos, aunque grites a Alexa.",
+    "Que 2027 te traiga tiempo, serrín y vuelos bonitos. Te queremos muchísimo, aunque grites a Alexa.",
   finalMedia: { type: "photo", src: "", poster: "" },
 };

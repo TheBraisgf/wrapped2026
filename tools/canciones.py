@@ -82,7 +82,7 @@ con tu hermano al lado, ¡feliz Navidad!""",
     "ana-karla": roast(
         "¡Ay Breooo, es Navidad!",
         """Ana Karla ya es española de verdad,
-ha cumplido cuarenta y lo quiere celebrar.
+tiene nueva familia y la quiere celebrar.
 Pinta, monta a caballo, adora a Frida Kahlo,
 y cuando Breo la lía, se oye en todo el barrio.""",
         """¡Ay Breooo, feliz Navidad!

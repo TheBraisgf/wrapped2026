@@ -106,5 +106,5 @@ window.WRAPPED_PERSON = {
     },
   ],
   closing:
-    "Feliz 2027, Porca. La mesa la gano yo, pero sin ti no habría quien se sentase a ella.",
+    "Feliz 2027, Porca. La mesa la gano yo, pero sin ti no habría quien se sentase a ella. Te queremos muchísimo.",
 };
